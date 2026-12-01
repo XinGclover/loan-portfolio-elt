@@ -11,11 +11,424 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="ELT"
   DTS:PackageType="5"
-  DTS:VersionBuild="8"
-  DTS:VersionGUID="{6C57C5B5-224E-49FA-929C-315D536FD1F6}">
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{34D34B42-C92D-471E-AF89-630611F00270}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Account Connection]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{5B967401-68B0-4D5F-8D25-AA6E8921872B}"
+      DTS:ObjectName="Account Connection">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::CsvFolder]  + "\\Raw_Loan_Account.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\cindy\source\repos\loan-portfolio-elt\data\Raw_Loan_Account.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LoanAccountId"
+              DTS:DTSID="{21B615B4-7797-4916-98A8-7313F983734C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SourceId"
+              DTS:DTSID="{0FF51093-1878-4026-BFCB-54511B4E7BE3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountNumber"
+              DTS:DTSID="{88C77CBD-A8F8-453B-AD7E-8785E5D2C524}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IBAN"
+              DTS:DTSID="{2A5F193D-7A28-409B-B86C-18695DD03588}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BBAN"
+              DTS:DTSID="{DD8C9A57-420C-40CD-8B23-34A03929460E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountCurrencyId"
+              DTS:DTSID="{C26B4A06-4D5D-4560-82EA-C3BAFFCCF71D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountCurrency"
+              DTS:DTSID="{55C70F4A-2E47-440A-B144-BDE82F1392E1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrganizationId"
+              DTS:DTSID="{7AAE0335-FDD0-47F3-9AE4-F9EF5FB1B67E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrganizationName"
+              DTS:DTSID="{BDF3548D-6129-4FFC-87E6-3EE861F2772F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ChannelID"
+              DTS:DTSID="{AF614468-7B98-45EC-A3DF-C08998C1BAA7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BrokerId"
+              DTS:DTSID="{61D8EAF8-82D9-4CD1-9642-FDD5A910E9C4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OpenDateId"
+              DTS:DTSID="{A10847A8-7653-44B9-979D-25A32AF43DA5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OpenDate"
+              DTS:DTSID="{578F7676-D5CB-4D2A-83C2-1538C2249B1B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CancelledDateId"
+              DTS:DTSID="{58F496E7-5E60-4611-A3A2-E3954546C491}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CancelledDate"
+              DTS:DTSID="{03ADBA62-4A06-4307-AC99-32B47F2B920D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ValueDate"
+              DTS:DTSID="{91E51B25-7D0A-4A0F-9AEA-7F7D61E95D1E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MaturityDate"
+              DTS:DTSID="{5F183D29-C513-4E2B-8ACE-127632DB695D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductId"
+              DTS:DTSID="{A35FA3FF-350A-4320-90A9-1AC4CA19E66F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product"
+              DTS:DTSID="{44F84FE4-F2C9-4490-942F-AE1D7C959E65}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="InvoiceDay"
+              DTS:DTSID="{30C4066A-B6D3-41BD-9B98-91BA90833C38}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrentInstallmentAmount"
+              DTS:DTSID="{43866199-7CD4-4766-9F56-985D1A3BD329}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrentInvoiceFee"
+              DTS:DTSID="{41D9996F-E375-4B37-9709-E2B724460FCD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RepaymentRate"
+              DTS:DTSID="{15383E61-7E2F-48C4-9201-C5981535C703}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NextInvoiceDate"
+              DTS:DTSID="{94078822-9350-4FBD-A414-7A002A6B7C14}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CalculatedMaturityDate"
+              DTS:DTSID="{2B709206-19D1-4B6F-B367-7EFB66F9F623}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Balance Connection]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{644ABA50-B033-455E-B7D7-72F893EDD05C}"
+      DTS:ObjectName="Balance Connection">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::CsvFolder] + "\\Raw_Loan_Balance.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\cindy\source\repos\loan-portfolio-elt\data\Raw_Loan_Balance.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LoanAccountBalanceId"
+              DTS:DTSID="{21519E1A-6B7A-47DC-B753-38294A14B152}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SourceId"
+              DTS:DTSID="{9BC28854-F88D-46ED-A799-9124A3091F22}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BalanceDateId"
+              DTS:DTSID="{165A8D8C-70DD-4BFB-884E-5FF18F9570D4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LoanAccountId"
+              DTS:DTSID="{C07E0BF1-0F61-4E13-84F6-39B56B4BB94D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductId"
+              DTS:DTSID="{F7DF343E-4F2B-4BC5-8D14-5FEBEB280625}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountCurrencyId"
+              DTS:DTSID="{301ACC46-A0C9-4D81-B484-3DEAFE19828C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountStatusId"
+              DTS:DTSID="{CFED4DB2-B6BD-4866-8A46-B511D6CF4A16}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NumOfTransactions"
+              DTS:DTSID="{00689F92-7DCF-498A-B79D-3DE734859327}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NetTransactionAmount"
+              DTS:DTSID="{E31D26BF-60AE-48F0-9924-25C04BFFB779}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NetTransactionAmountSek"
+              DTS:DTSID="{6CE52CC7-8AD2-4873-9684-51CF0E4DE716}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccruedInterest"
+              DTS:DTSID="{7072A9F4-FF17-4F98-8C5F-D8DD50631AA9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccruedInterestSEK"
+              DTS:DTSID="{A42B4B10-39ED-4FF2-B194-98517E3E200C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Balance"
+              DTS:DTSID="{7CF4D72C-2380-4881-AD32-A447B2D72D17}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BalanceSek"
+              DTS:DTSID="{31E7ADB0-6EC1-49E4-B3AC-7A478F002090}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LTV"
+              DTS:DTSID="{8E32BAC6-0EF5-4CB5-A80B-2AAFF2EB890B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PrecedingId"
+              DTS:DTSID="{86FEF577-6427-440D-8D88-682F7C14772E}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[localhost.LoanPortfolio]"
       DTS:CreationName="OLEDB"
@@ -40,8 +453,294 @@
           DTS:ConnectionString="Data Source=localhost;Initial Catalog=master;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-Package-{BA1A0150-C763-4E98-BE32-2CF6FF29EBA7}localhost.master;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Transaction Connection]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{465AD969-860C-44D9-8FDF-F10864256673}"
+      DTS:ObjectName="Transaction Connection">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::CsvFolder] + "\\Raw_Loan_Transaction.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\cindy\source\repos\loan-portfolio-elt\data\Raw_Loan_Transaction.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LoanAccountTransactionId"
+              DTS:DTSID="{68BBB097-82AB-42A2-A408-AF80DEF47FDD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SourceId"
+              DTS:DTSID="{8CD050B3-29B0-4718-837D-9405F4EEC5D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionDateId"
+              DTS:DTSID="{B0AA6DF0-9C5F-440B-A4A7-C694D3B7A434}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ValueDateId"
+              DTS:DTSID="{29A556FC-9497-4B7D-AD48-A933EDECD50B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EntryDateID"
+              DTS:DTSID="{A6C98A75-39BD-4B28-ABB6-C67A440BCC1E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LoanAccountId"
+              DTS:DTSID="{7A7F2594-258B-4385-A86D-E1010C30ECB8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionTypeId"
+              DTS:DTSID="{70B5FCE5-54B5-4571-8621-485FBF287A03}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionStatus"
+              DTS:DTSID="{6BA09129-42A9-47AA-97BC-0A7771207FC7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RectifyStatus"
+              DTS:DTSID="{BDB503B4-2A6F-471E-BEE2-CC12C6B62D4E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionCurrencyId"
+              DTS:DTSID="{02B5E9EC-D106-4163-A5E4-E1854D4F1DA2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionAmount"
+              DTS:DTSID="{67319D16-2F84-441E-BE68-40A0ABA9E21D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionAmountSEK"
+              DTS:DTSID="{C2354D03-0316-47A0-BF24-0AF77D11E47A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterpartClearingNumber"
+              DTS:DTSID="{7D873E63-AB44-40F7-9534-9699F24DDFC3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterPartBic"
+              DTS:DTSID="{F54BC435-E202-4271-BE62-C443E97A379C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterPartIban"
+              DTS:DTSID="{F77776C3-1615-425E-9170-EDD88C4D5DA3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionReference"
+              DTS:DTSID="{ADE90287-A8D6-45A3-B2AA-4E90C322EDE7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ExchangeRateId"
+              DTS:DTSID="{9B88D537-7ED0-4B85-A746-3A49098022B8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionText"
+              DTS:DTSID="{2B10D487-3768-4A9B-B6E7-1795CFCD9340}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AccountServicerReference"
+              DTS:DTSID="{9D736627-3DD0-4BEF-81BE-46E8A7739A74}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterPartId"
+              DTS:DTSID="{CC0878C4-BAEF-4C0D-80BF-EE3D256F94AA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterPartAccountNumber"
+              DTS:DTSID="{E9A4B22C-F8CD-441C-8A90-7CCE4FDB15D4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CounterPartBankName"
+              DTS:DTSID="{DD4B135B-C0DD-4615-BBAE-EF377BA0D194}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionDateTime"
+              DTS:DTSID="{A555640C-90D6-49CD-B9B5-85D70588789E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsDirectDebit"
+              DTS:DTSID="{376DD2C7-5047-443E-8165-F1A643B29D2F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GLAccount"
+              DTS:DTSID="{891510C5-CC9B-4419-903F-1F512AEF7B44}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EventName"
+              DTS:DTSID="{7B0881B4-8D95-4AF4-A5B0-8EFB5E7E3FCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="InvoiceId"
+              DTS:DTSID="{A48C8027-D436-4935-89DB-CB96745F92FD}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
-  <DTS:Variables />
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{327D22EB-F816-431A-B7CC-1496AB2F7345}"
+      DTS:ObjectName="CsvFolder">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\Users\cindy\source\repos\loan-portfolio-elt\data</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4C97F458-293E-46F0-B3B7-BCF33A4AE6ED}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LoadingLogId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\Create LoanPortfolio DB"
@@ -74,7 +773,245 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
-          SQLTask:SqlStatementSource="-- Create Raw tables&#xA;IF SCHEMA_ID(N'raw') IS NULL&#xA;BEGIN&#xA;    EXEC(N'CREATE SCHEMA [raw] AUTHORIZATION [dbo];');&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Account', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Account]&#xA;    (&#xA;        [LoanAccountId]            NVARCHAR(100) NULL,&#xA;        [SourceId]                 NVARCHAR(100) NULL,&#xA;        [AccountNumber]            NVARCHAR(100) NULL,&#xA;        [IBAN]                     NVARCHAR(100) NULL,&#xA;        [BBAN]                     NVARCHAR(100) NULL,&#xA;        [AccountCurrencyId]        NVARCHAR(100) NULL,&#xA;        [AccountCurrency]          NVARCHAR(100) NULL,&#xA;        [OrganizationId]           NVARCHAR(100) NULL,&#xA;        [OrganizationName]         NVARCHAR(500) NULL,&#xA;        [ChannelID]                NVARCHAR(100) NULL,&#xA;        [BrokerId]                 NVARCHAR(100) NULL,&#xA;        [OpenDateId]               NVARCHAR(100) NULL,&#xA;        [OpenDate]                 NVARCHAR(100) NULL,&#xA;        [CancelledDateId]          NVARCHAR(100) NULL,&#xA;        [CancelledDate]            NVARCHAR(100) NULL,&#xA;        [ValueDate]                NVARCHAR(100) NULL,&#xA;        [MaturityDate]             NVARCHAR(100) NULL,&#xA;        [ProductId]                NVARCHAR(100) NULL,&#xA;        [Product]                  NVARCHAR(500) NULL,&#xA;        [InvoiceDay]               NVARCHAR(100) NULL,&#xA;        [CurrentInstallmentAmount] NVARCHAR(100) NULL,&#xA;        [CurrentInvoiceFee]        NVARCHAR(100) NULL,&#xA;        [RepaymentRate]            NVARCHAR(100) NULL,&#xA;        [NextInvoiceDate]          NVARCHAR(100) NULL,&#xA;        [CalculatedMaturityDate]   NVARCHAR(100) NULL&#xA;    );&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Balance', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Balance]&#xA;    (&#xA;        [LoanAccountBalanceId]    NVARCHAR(100) NULL,&#xA;        [SourceId]                NVARCHAR(100) NULL,&#xA;        [BalanceDateId]           NVARCHAR(100) NULL,&#xA;        [LoanAccountId]           NVARCHAR(100) NULL,&#xA;        [ProductId]               NVARCHAR(100) NULL,&#xA;        [AccountCurrencyId]       NVARCHAR(100) NULL,&#xA;        [AccountStatusId]         NVARCHAR(100) NULL,&#xA;        [NumOfTransactions]       NVARCHAR(100) NULL,&#xA;        [NetTransactionAmount]    NVARCHAR(100) NULL,&#xA;        [NetTransactionAmountSek] NVARCHAR(100) NULL,&#xA;        [AccruedInterest]         NVARCHAR(100) NULL,&#xA;        [AccruedInterestSEK]      NVARCHAR(100) NULL,&#xA;        [Balance]                 NVARCHAR(100) NULL,&#xA;        [BalanceSek]              NVARCHAR(100) NULL,&#xA;        [LTV]                     NVARCHAR(100) NULL,&#xA;        [PrecedingId]             NVARCHAR(100) NULL&#xA;    );&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Transaction', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Transaction]&#xA;    (&#xA;        [LoanAccountTransactionId] NVARCHAR(100)  NULL,&#xA;        [SourceId]                 NVARCHAR(100)  NULL,&#xA;        [TransactionDateId]        NVARCHAR(100)  NULL,&#xA;        [ValueDateId]              NVARCHAR(100)  NULL,&#xA;        [EntryDateID]              NVARCHAR(100)  NULL,&#xA;        [LoanAccountId]            NVARCHAR(100)  NULL,&#xA;        [TransactionTypeId]        NVARCHAR(100)  NULL,&#xA;        [TransactionStatus]        NVARCHAR(100)  NULL,&#xA;        [RectifyStatus]            NVARCHAR(100)  NULL,&#xA;        [TransactionCurrencyId]   NVARCHAR(100)  NULL,&#xA;        [TransactionAmount]       NVARCHAR(100)  NULL,&#xA;        [TransactionAmountSEK]    NVARCHAR(100)  NULL,&#xA;        [CounterpartClearingNumber] NVARCHAR(100) NULL,&#xA;        [CounterPartBic]           NVARCHAR(100)  NULL,&#xA;        [CounterPartIban]          NVARCHAR(100)  NULL,&#xA;        [TransactionReference]     NVARCHAR(500)  NULL,&#xA;        [ExchangeRateId]           NVARCHAR(100)  NULL,&#xA;        [TransactionText]          NVARCHAR(4000) NULL,&#xA;        [AccountServicerReference] NVARCHAR(500)  NULL,&#xA;        [CounterPartId]            NVARCHAR(100)  NULL,&#xA;        [CounterPartAccountNumber] NVARCHAR(100)  NULL,&#xA;        [CounterPartBankName]      NVARCHAR(500)  NULL,&#xA;        [TransactionDateTime]      NVARCHAR(100)  NULL,&#xA;        [IsDirectDebit]            NVARCHAR(100)  NULL,&#xA;        [GLAccount]                NVARCHAR(100)  NULL,&#xA;        [EventName]                NVARCHAR(500)  NULL,&#xA;        [InvoiceId]                NVARCHAR(100)  NULL&#xA;    );&#xA;END;&#xA;&#xA;-- Create the audit schema and load log table if they do not -- exist.&#xA;-- Each log row tracks one CSV load run, including its start time, end time, and status.&#xA;IF SCHEMA_ID(N'audit') IS NULL&#xA;BEGIN&#xA;    EXEC(N'CREATE SCHEMA [audit] AUTHORIZATION [dbo];');&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'audit.LoadRun', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [audit].[LoadRun]&#xA;    (&#xA;        [LoadingLogId] INT IDENTITY(1, 1) PRIMARY KEY,&#xA;        [StartedAtUtc] DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME(),&#xA;        [EndedAtUtc]   DATETIME2(3) NULL,&#xA;        [Status]       VARCHAR(10) NOT NULL DEFAULT 'Running',&#xA;        CONSTRAINT [CK_LoadRun_Status]&#xA;            CHECK ([Status] IN ('Running', 'Succeeded', 'Failed'))&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="-- Create Raw tables&#xA;IF SCHEMA_ID(N'raw') IS NULL&#xA;BEGIN&#xA;    EXEC(N'CREATE SCHEMA [raw] AUTHORIZATION [dbo];');&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Account', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Account]&#xA;    (&#xA;        [LoanAccountId]            NVARCHAR(100) NULL,&#xA;        [SourceId]                 NVARCHAR(100) NULL,&#xA;        [AccountNumber]            NVARCHAR(100) NULL,&#xA;        [IBAN]                     NVARCHAR(100) NULL,&#xA;        [BBAN]                     NVARCHAR(100) NULL,&#xA;        [AccountCurrencyId]        NVARCHAR(100) NULL,&#xA;        [AccountCurrency]          NVARCHAR(100) NULL,&#xA;        [OrganizationId]           NVARCHAR(100) NULL,&#xA;        [OrganizationName]         NVARCHAR(500) NULL,&#xA;        [ChannelID]                NVARCHAR(100) NULL,&#xA;        [BrokerId]                 NVARCHAR(100) NULL,&#xA;        [OpenDateId]               NVARCHAR(100) NULL,&#xA;        [OpenDate]                 NVARCHAR(100) NULL,&#xA;        [CancelledDateId]          NVARCHAR(100) NULL,&#xA;        [CancelledDate]            NVARCHAR(100) NULL,&#xA;        [ValueDate]                NVARCHAR(100) NULL,&#xA;        [MaturityDate]             NVARCHAR(100) NULL,&#xA;        [ProductId]                NVARCHAR(100) NULL,&#xA;        [Product]                  NVARCHAR(500) NULL,&#xA;        [InvoiceDay]               NVARCHAR(100) NULL,&#xA;        [CurrentInstallmentAmount] NVARCHAR(100) NULL,&#xA;        [CurrentInvoiceFee]        NVARCHAR(100) NULL,&#xA;        [RepaymentRate]            NVARCHAR(100) NULL,&#xA;        [NextInvoiceDate]          NVARCHAR(100) NULL,&#xA;        [CalculatedMaturityDate]   NVARCHAR(100) NULL&#xA;    );&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Balance', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Balance]&#xA;    (&#xA;        [LoanAccountBalanceId]    NVARCHAR(100) NULL,&#xA;        [SourceId]                NVARCHAR(100) NULL,&#xA;        [BalanceDateId]           NVARCHAR(100) NULL,&#xA;        [LoanAccountId]           NVARCHAR(100) NULL,&#xA;        [ProductId]               NVARCHAR(100) NULL,&#xA;        [AccountCurrencyId]       NVARCHAR(100) NULL,&#xA;        [AccountStatusId]         NVARCHAR(100) NULL,&#xA;        [NumOfTransactions]       NVARCHAR(100) NULL,&#xA;        [NetTransactionAmount]    NVARCHAR(100) NULL,&#xA;        [NetTransactionAmountSek] NVARCHAR(100) NULL,&#xA;        [AccruedInterest]         NVARCHAR(100) NULL,&#xA;        [AccruedInterestSEK]      NVARCHAR(100) NULL,&#xA;        [Balance]                 NVARCHAR(100) NULL,&#xA;        [BalanceSek]              NVARCHAR(100) NULL,&#xA;        [LTV]                     NVARCHAR(100) NULL,&#xA;        [PrecedingId]             NVARCHAR(100) NULL&#xA;    );&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'raw.Loan_Transaction', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [raw].[Loan_Transaction]&#xA;    (&#xA;        [LoanAccountTransactionId] NVARCHAR(100)  NULL,&#xA;        [SourceId]                 NVARCHAR(100)  NULL,&#xA;        [TransactionDateId]        NVARCHAR(100)  NULL,&#xA;        [ValueDateId]              NVARCHAR(100)  NULL,&#xA;        [EntryDateID]              NVARCHAR(100)  NULL,&#xA;        [LoanAccountId]            NVARCHAR(100)  NULL,&#xA;        [TransactionTypeId]        NVARCHAR(100)  NULL,&#xA;        [TransactionStatus]        NVARCHAR(100)  NULL,&#xA;        [RectifyStatus]            NVARCHAR(100)  NULL,&#xA;        [TransactionCurrencyId]   NVARCHAR(100)  NULL,&#xA;        [TransactionAmount]       NVARCHAR(100)  NULL,&#xA;        [TransactionAmountSEK]    NVARCHAR(100)  NULL,&#xA;        [CounterpartClearingNumber] NVARCHAR(100) NULL,&#xA;        [CounterPartBic]           NVARCHAR(100)  NULL,&#xA;        [CounterPartIban]          NVARCHAR(100)  NULL,&#xA;        [TransactionReference]     NVARCHAR(500)  NULL,&#xA;        [ExchangeRateId]           NVARCHAR(100)  NULL,&#xA;        [TransactionText]          NVARCHAR(4000) NULL,&#xA;        [AccountServicerReference] NVARCHAR(500)  NULL,&#xA;        [CounterPartId]            NVARCHAR(100)  NULL,&#xA;        [CounterPartAccountNumber] NVARCHAR(100)  NULL,&#xA;        [CounterPartBankName]      NVARCHAR(500)  NULL,&#xA;        [TransactionDateTime]      NVARCHAR(100)  NULL,&#xA;        [IsDirectDebit]            NVARCHAR(100)  NULL,&#xA;        [GLAccount]                NVARCHAR(100)  NULL,&#xA;        [EventName]                NVARCHAR(500)  NULL,&#xA;        [InvoiceId]                NVARCHAR(100)  NULL&#xA;    );&#xA;END;&#xA;&#xA;-- Create the audit schema and load log table if they do not -- exist.&#xA;-- Each log row tracks one CSV load run, including its start time, end time, and status.&#xA;IF SCHEMA_ID(N'audit') IS NULL&#xA;BEGIN&#xA;    EXEC(N'CREATE SCHEMA [audit] AUTHORIZATION [dbo];');&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'audit.LoadRun', N'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE [audit].[LoadRun]&#xA;    (&#xA;        [LoadingLogId] INT IDENTITY(1, 1) PRIMARY KEY,&#xA;        [StartedAtUtc] DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME(),&#xA;        [EndedAtUtc]   DATETIME2(3) NULL,&#xA;        [Status]       VARCHAR(10) NOT NULL DEFAULT 'Running',&#xA;        CONSTRAINT [CK_LoadRun_Status]&#xA;            CHECK ([Status] IN ('Running', 'Succeeded', 'Failed'))&#xA;    );&#xA;END;&#xA;&#xA;&#xA;-- Create empty landing tables for the three CSV files.&#xA;IF SCHEMA_ID(N'landing') IS NULL&#xA;BEGIN&#xA;    EXEC(N'CREATE SCHEMA [landing] AUTHORIZATION [dbo];');&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'landing.Loan_Account', N'U') IS NULL&#xA;BEGIN&#xA;    SELECT TOP (0) *&#xA;    INTO [landing].[Loan_Account]&#xA;    FROM [raw].[Loan_Account];&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'landing.Loan_Balance', N'U') IS NULL&#xA;BEGIN&#xA;    SELECT TOP (0) *&#xA;    INTO [landing].[Loan_Balance]&#xA;    FROM [raw].[Loan_Balance];&#xA;END;&#xA;&#xA;IF OBJECT_ID(N'landing.Loan_Transaction', N'U') IS NULL&#xA;BEGIN&#xA;    SELECT TOP (0) *&#xA;    INTO [landing].[Loan_Transaction]&#xA;    FROM [raw].[Loan_Transaction];&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Mark Load Failed"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3CD9D0D1-51E8-400A-B111-47E12442606E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Mark Load Failed"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+          SQLTask:SqlStatementSource="-- Record the failure and finish time for this load run.&#xA;UPDATE [audit].[LoadRun]&#xA;SET [Status] = 'Failed',&#xA;    [EndedAtUtc] = SYSUTCDATETIME()&#xA;WHERE [LoadingLogId] = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LoadingLogId"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Mark Load Succeeded"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{458ACC8D-757A-426C-A331-DD6B7CDF0335}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Mark Load Succeeded"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+          SQLTask:SqlStatementSource="-- Mark this run as succeeded after all three Raw tables are published.&#xA;UPDATE [audit].[LoadRun]&#xA;SET [Status] = 'Succeeded',&#xA;    [EndedAtUtc] = SYSUTCDATETIME()&#xA;WHERE [LoadingLogId] = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::LoadingLogId"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container - Load Raw Batch"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{B42E5CE7-4CD1-4076-AE79-2154D5A6AA80}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container - Load Raw Batch">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{508D2A45-FF44-4469-8B64-AB34C00F7780}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Clear Landing Tables"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+              SQLTask:SqlStatementSource="-- Remove rows from the previous load attempt before importing the current CSV batch.&#xA;-- Clear only the landing tables so the last published Raw batch stays available.&#xA;TRUNCATE TABLE [landing].[Loan_Account];&#xA;TRUNCATE TABLE [landing].[Loan_Balance];&#xA;TRUNCATE TABLE [landing].[Loan_Transaction];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container - Load Raw Batch\Load Loan Account CSV"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5CFCC366-12AB-4CA8-9EF5-EB0A3371AED0}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Loan Account CSV"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+              SQLTask:SqlStatementSource="-- Read the CSV folder from the SSIS package parameter.&#xA;DECLARE @CsvFolder nvarchar(4000);&#xA;SET @CsvFolder = ?;&#xA;&#xA;DECLARE @FilePath nvarchar(max) =&#xA;    CAST(@CsvFolder AS nvarchar(max)) + N'\Raw_Loan_Account.csv';&#xA;&#xA;-- Load the full account extract and skip the header row.&#xA;DECLARE @Sql nvarchar(max) =&#xA;    N'BULK INSERT [landing].[Loan_Account]&#xA;      FROM N''' + REPLACE(@FilePath, N'''', N'''''') + N'''&#xA;      WITH (&#xA;          FORMAT = ''CSV'',&#xA;          FIRSTROW = 2,&#xA;          FIELDTERMINATOR = '';'',&#xA;          CODEPAGE = ''65001'',&#xA;          MAXERRORS = 0&#xA;      );';&#xA;&#xA;EXEC sys.sp_executesql @Sql;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="$Package::CsvFolder"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="4000" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container - Load Raw Batch\Load Loan Balance CSV"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{94D2F349-62A2-4DD1-9FA1-1FD539DB6B7C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Loan Balance CSV"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+              SQLTask:SqlStatementSource="-- Read the CSV folder from the SSIS package parameter.&#xA;DECLARE @CsvFolder nvarchar(4000);&#xA;SET @CsvFolder = ?;&#xA;&#xA;DECLARE @FilePath nvarchar(max) =&#xA;    CAST(@CsvFolder AS nvarchar(max)) + N'\Raw_Loan_Balance.csv';&#xA;&#xA;-- Load the full balance extract and skip the header row.&#xA;DECLARE @Sql nvarchar(max) =&#xA;    N'BULK INSERT [landing].[Loan_Balance]&#xA;      FROM N''' + REPLACE(@FilePath, N'''', N'''''') + N'''&#xA;      WITH (&#xA;          FORMAT = ''CSV'',&#xA;          FIRSTROW = 2,&#xA;          FIELDTERMINATOR = '';'',&#xA;          CODEPAGE = ''65001'',&#xA;          MAXERRORS = 0&#xA;      );';&#xA;&#xA;EXEC sys.sp_executesql @Sql;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="$Package::CsvFolder"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="4000" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container - Load Raw Batch\Load Loan Transaction CSV"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7C0DF32C-47EE-45AE-9684-ED007E0CBAE5}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Loan Transaction CSV"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+              SQLTask:SqlStatementSource="-- Read the CSV folder from the SSIS package parameter.&#xA;DECLARE @CsvFolder nvarchar(4000);&#xA;SET @CsvFolder = ?;&#xA;&#xA;DECLARE @FilePath nvarchar(max) =&#xA;    CAST(@CsvFolder AS nvarchar(max)) + N'\Raw_Loan_Transaction.csv';&#xA;&#xA;-- Load the full transaction extract and skip the header row.&#xA;DECLARE @Sql nvarchar(max) =&#xA;    N'BULK INSERT [landing].[Loan_Transaction]&#xA;      FROM N''' + REPLACE(@FilePath, N'''', N'''''') + N'''&#xA;      WITH (&#xA;          FORMAT = ''CSV'',&#xA;          FIRSTROW = 2,&#xA;          FIELDTERMINATOR = '';'',&#xA;          CODEPAGE = ''65001'',&#xA;          MAXERRORS = 0&#xA;      );';&#xA;&#xA;EXEC sys.sp_executesql @Sql;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="$Package::CsvFolder"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="4000" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container - Load Raw Batch\Publish Raw Batch"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{C375C5A8-2E74-4A06-9E75-CF158C1ABC2C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Publish Raw Batch"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+              SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRY&#xA;    BEGIN TRANSACTION;&#xA;&#xA;    -- Replace the previous Raw batch after all three CSV loads succeed.&#xA;    TRUNCATE TABLE [raw].[Loan_Account];&#xA;    TRUNCATE TABLE [raw].[Loan_Balance];&#xA;    TRUNCATE TABLE [raw].[Loan_Transaction];&#xA;&#xA;    -- Landing tables were created from the matching Raw tables&#xA;    -- and have the same columns in the same order.&#xA;    INSERT INTO [raw].[Loan_Account]&#xA;    SELECT * FROM [landing].[Loan_Account];&#xA;&#xA;    INSERT INTO [raw].[Loan_Balance]&#xA;    SELECT * FROM [landing].[Loan_Balance];&#xA;&#xA;    INSERT INTO [raw].[Loan_Transaction]&#xA;    SELECT * FROM [landing].[Loan_Transaction];&#xA;&#xA;    -- Publish all three tables together.&#xA;    COMMIT TRANSACTION;&#xA;END TRY&#xA;BEGIN CATCH&#xA;    -- Restore the previous batch and report the error to SSIS.&#xA;    IF XACT_STATE() &lt;&gt; 0&#xA;        ROLLBACK TRANSACTION;&#xA;&#xA;    THROW;&#xA;END CATCH;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{B3D27CE5-4E2D-4933-9B74-8CEB5845B177}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Load Loan Account CSV" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{E797268A-6562-41BB-98A7-90D5A7AEF61A}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Load Loan Balance CSV" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{341E4EB0-303C-4359-A4FC-630175161F8D}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Load Loan Transaction CSV" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{D33FAF40-2489-46D0-928D-0CBDB2101EB4}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Load Loan Account CSV"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Publish Raw Batch" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{C8A235A9-6423-4825-BE38-81288F2ECDAC}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Load Loan Balance CSV"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Publish Raw Batch" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{30952A6A-EE3E-4CD1-98A3-31E6F50581C5}"
+          DTS:From="Package\Sequence Container - Load Raw Batch\Load Loan Transaction CSV"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\Sequence Container - Load Raw Batch\Publish Raw Batch" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Start Load Log"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{FC01E7CB-A713-42C5-94FC-7735F3CEBB08}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Start Load Log"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+          SQLTask:SqlStatementSource="-- Create one audit record for this CSV load run.&#xA;-- Return its ID so later tasks can update the same record.&#xA;INSERT INTO [audit].[LoadRun]&#xA;OUTPUT INSERTED.[LoadingLogId]&#xA;DEFAULT VALUES;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::LoadingLogId" />
+        </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -87,6 +1024,39 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\Create Raw tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{02239C5C-EB7A-465A-A534-C1BD28402020}"
+      DTS:From="Package\Create Raw tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Start Load Log" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{989E6E0C-C1A8-4A9F-84A9-EA9F350F1ACF}"
+      DTS:From="Package\Start Load Log"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Sequence Container - Load Raw Batch" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{016EF02B-3AE8-446F-8B81-722F7AFB4D97}"
+      DTS:From="Package\Sequence Container - Load Raw Batch"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Mark Load Succeeded" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{A511E2CD-567B-46AE-9119-A5114EC6736A}"
+      DTS:From="Package\Sequence Container - Load Raw Batch"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Mark Load Failed"
+      DTS:Value="1" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -99,35 +1069,356 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="191.2,41.6"
           Id="Package\Create LoanPortfolio DB"
-          TopLeft="253.571429111216,36.7058823207671" />
+          TopLeft="110.000000234161,34.4117646757191" />
         <NodeLayout
           Size="164,41.6"
           Id="Package\Create Raw tables"
-          TopLeft="260.714286269278,123.882352832589" />
+          TopLeft="402.85714371472,31.3529411489885" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="345.942857690247,78.3058823207671">
+          TopLeft="301.200000234161,53.6823529123538">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,45.5764705118217"
+              EndConnector="101.657143480559,0"
               Start="0,0"
-              End="0,38.0764705118217">
+              End="94.1571434805587,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,38.0764705118217" />
+                    End="94.1571434805587,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Start Load Log"
+          TopLeft="305.714286365071,105.529411672205" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="484.85714371472,72.9529411489885">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-97.9428573496488,32.5764705232167"
+              Start="0,0"
+              End="-97.9428573496488,25.0764705232167">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2882352616084" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2882352616084"
+                    Point2="0,16.2882352616084"
+                    Point3="-4,16.2882352616084" />
+                  <mssgle:LineSegment
+                    End="-93.9428573496488,16.2882352616084" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-93.9428573496488,16.2882352616084"
+                    Point2="-97.9428573496488,16.2882352616084"
+                    Point3="-97.9428573496488,20.2882352616084" />
+                  <mssgle:LineSegment
+                    End="-97.9428573496488,25.0764705232167" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
+          TopLeft="241.457143555065,3.99999986325989" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Load Loan Account CSV"
+          TopLeft="20.5714288876981,76.1058820814719" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Load Loan Balance CSV"
+          TopLeft="229.285714901528,76.1058820814717" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Load Loan Transaction CSV"
+          TopLeft="461.428572538556,76.8705879631545" />
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint]"
+          TopLeft="284.057143555065,45.5999998632599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-168.685714667366,30.505882218212"
+              Start="0,0"
+              End="-168.685714667366,23.005882218212">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,6.49717756458668" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,6.49717756458668"
+                    Point2="0,10.4971775645867"
+                    Point3="-4,10.4971775645867" />
+                  <mssgle:LineSegment
+                    End="-164.685714667366,10.4971775645867" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-164.685714667366,10.4971775645867"
+                    Point2="-168.685714667366,10.4971775645867"
+                    Point3="-168.685714667366,14.4971775645867" />
+                  <mssgle:LineSegment
+                    End="-168.685714667366,23.005882218212" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 1]"
+          TopLeft="324.571429228296,45.5999998632599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.5058822182119"
+              Start="0,0"
+              End="0,23.0058822182119">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.0058822182119" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 2]"
+          TopLeft="361.257143555065,45.5999998632599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="203.771428983491,31.2705880998946"
+              Start="0,0"
+              End="203.771428983491,23.7705880998946">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,6.76031545279087" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,6.76031545279087"
+                    Point2="0,10.7603154527909"
+                    Point3="4,10.7603154527909" />
+                  <mssgle:LineSegment
+                    End="199.771428983491,10.7603154527909" />
+                  <mssgle:CubicBezierSegment
+                    Point1="199.771428983491,10.7603154527909"
+                    Point2="203.771428983491,10.7603154527909"
+                    Point3="203.771428983491,14.7603154527909" />
+                  <mssgle:LineSegment
+                    End="203.771428983491,23.7705880998946" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Publish Raw Batch"
+          TopLeft="246.257143469915,167.72941141012" />
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 3]"
+          TopLeft="115.371428887698,117.705882081472">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="173.485714582217,50.0235293286482"
+              Start="0,0"
+              End="173.485714582217,42.5235293286482">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.8102631784025" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.8102631784025"
+                    Point2="0,32.8102631784025"
+                    Point3="4,32.8102631784025" />
+                  <mssgle:LineSegment
+                    End="169.485714582217,32.8102631784025" />
+                  <mssgle:CubicBezierSegment
+                    Point1="169.485714582217,32.8102631784025"
+                    Point2="173.485714582217,32.8102631784025"
+                    Point3="173.485714582217,36.8102631784025" />
+                  <mssgle:LineSegment
+                    End="173.485714582217,42.5235293286482" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 4]"
+          TopLeft="326.971429185721,117.705882081472">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.0235293286483"
+              Start="0,0"
+              End="0,42.5235293286483">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5235293286483" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 5]"
+          TopLeft="565.028572538556,118.470587963154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-198.971429068641,49.2588234469655"
+              Start="0,0"
+              End="-198.971429068641,41.7588234469655">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.3086951849241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.3086951849241"
+                    Point2="0,32.3086951849241"
+                    Point3="-4,32.3086951849241" />
+                  <mssgle:LineSegment
+                    End="-194.971429068641,32.3086951849241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-194.971429068641,32.3086951849241"
+                    Point2="-198.971429068641,32.3086951849241"
+                    Point3="-198.971429068641,36.3086951849241" />
+                  <mssgle:LineSegment
+                    End="-198.971429068641,41.7588234469655" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="685.6,233.6"
+          Size="685.6,276.8"
+          Id="Package\Sequence Container - Load Raw Batch"
+          TopLeft="46.4285715274054,177.411764550374" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="388.071428946238,147.129411672205">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.2823528781687"
+              Start="0,0"
+              End="0,22.7823528781687">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.7823528781687" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Mark Load Succeeded"
+          TopLeft="191.228571825429,496.294117212038" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="274.36190500975,454.211764550374">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.0823526616638"
+              Start="0,0"
+              End="0,34.5823526616638">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5823526616638" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Mark Load Failed"
+          TopLeft="416.171429419883,497.647058429396" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="498.766667140311,454.211764550374">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.4352938790224"
+              Start="0,0"
+              End="0,35.9352938790224">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.9352938790224" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-15.24134765625,13.0931352207612,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
