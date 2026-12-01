@@ -1,0 +1,6 @@
+/data/
+.vs/
+
+*.dtproj.user
+[Bb]in/
+[Oo]bj/
