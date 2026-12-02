@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: stg_loan_account
+    description: One row per raw loan account record.
+    columns:
+      - name: loan_account_id
+        description: Loan account identifier used to link facts.
+        data_tests:
+          - not_null
+          - unique
+      - name: source_id
+        description: Source system identifier.
+        data_tests:
+          - not_null
+      - name: account_currency_id
+        description: Account currency identifier.
+      - name: account_currency
+        description: Account currency code.
+      - name: organization_id
+        description: Organization identifier.
+      - name: organization_name
+        description: Organization name.
+      - name: channel_id
+        description: Origination channel identifier.
+      - name: broker_id
+        description: Broker identifier.
+      - name: open_date_id
+        description: Opening calendar key in YYYYMMDD form.
+        data_tests:
+          - not_null
+      - name: open_date
+        description: Account opening date.
+        data_tests:
+          - not_null
+      - name: cancelled_date_id
+        description: Cancellation calendar key. The source sentinel -1 maps to null.
+      - name: cancelled_date
+        description: Cancellation date when present.
+      - name: value_date
+        description: Account value date.
+      - name: maturity_date
+        description: Contractual maturity date.
+      - name: product_id
+        description: Loan product identifier.
+      - name: product
+        description: Loan product name.
+      - name: invoice_day
+        description: Invoice day of the month.
+      - name: current_installment_amount
+        description: Current installment amount.
+      - name: current_invoice_fee
+        description: Current invoice fee.
+      - name: repayment_rate
+        description: Repayment rate in source units.
+      - name: next_invoice_date
+        description: Next scheduled invoice date.
+      - name: calculated_maturity_date
+        description: Calculated loan maturity date.
+
+  - name: stg_loan_balance
+    description: One row per raw balance snapshot. The observed grain is one row per source, loan account and balance date.
+    columns:
+      - name: loan_account_balance_id
+        description: Balance snapshot identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: source_id
+        description: Source system identifier.
+        data_tests:
+          - not_null
+      - name: balance_date_id
+        description: Snapshot calendar key in YYYYMMDD form.
+        data_tests:
+          - not_null
+      - name: balance_date
+        description: Snapshot date derived from the calendar key.
+        data_tests:
+          - not_null
+      - name: loan_account_id
+        description: Loan account identifier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_loan_account')
+                field: loan_account_id
+      - name: product_id
+        description: Loan product identifier.
+      - name: account_currency_id
+        description: Account currency identifier.
+      - name: account_status_id
+        description: Account status at the snapshot.
+      - name: num_of_transactions
+        description: Transaction count reported for the snapshot.
+      - name: net_transaction_amount
+        description: Net transaction amount in account currency.
+      - name: net_transaction_amount_sek
+        description: Net transaction amount in SEK.
+      - name: accrued_interest
+        description: Accrued interest in account currency.
+      - name: accrued_interest_sek
+        description: Accrued interest in SEK.
+      - name: balance
+        description: Balance in account currency.
+      - name: balance_sek
+        description: Balance in SEK.
+      - name: ltv
+        description: Loan-to-value ratio in source units.
+      - name: preceding_id
+        description: Preceding record identifier supplied by the source.
+
+  - name: stg_loan_transaction
+    description: One row per raw loan transaction record.
+    columns:
+      - name: loan_account_transaction_id
+        description: Loan transaction identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: source_id
+        description: Source system identifier.
+        data_tests:
+          - not_null
+      - name: transaction_date_id
+        description: Transaction calendar key in YYYYMMDD form.
+        data_tests:
+          - not_null
+      - name: transaction_date
+        description: Transaction date derived from its calendar key.
+        data_tests:
+          - not_null
+      - name: value_date_id
+        description: Value calendar key in YYYYMMDD form.
+        data_tests:
+          - not_null
+      - name: value_date
+        description: Transaction value date derived from its calendar key.
+        data_tests:
+          - not_null
+      - name: entry_date_id
+        description: Entry calendar key in YYYYMMDD form.
+        data_tests:
+          - not_null
+      - name: entry_date
+        description: Transaction entry date derived from its calendar key.
+        data_tests:
+          - not_null
+      - name: loan_account_id
+        description: Loan account identifier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_loan_account')
+                field: loan_account_id
+      - name: transaction_type_id
+        description: Transaction type identifier.
+      - name: transaction_status
+        description: Transaction status when supplied.
+      - name: rectify_status
+        description: Rectification status when supplied.
+      - name: transaction_currency_id
+        description: Transaction currency identifier.
+      - name: transaction_amount
+        description: Amount in transaction currency.
+      - name: transaction_amount_sek
+        description: Transaction amount in SEK.
+      - name: exchange_rate_id
+        description: Exchange rate identifier.
+      - name: transaction_date_time
+        description: Transaction timestamp when supplied.
+      - name: is_direct_debit
+        description: Direct debit indicator when supplied.
+      - name: gl_account
+        description: General ledger account code when supplied.
+      - name: event_name
+        description: Transaction event name when supplied.
+      - name: invoice_id
+        description: Invoice identifier when supplied.

@@ -1,0 +1,23 @@
+select
+    {{ loan_raw_text('LoanAccountTransactionId') }} as loan_account_transaction_id,
+    {{ loan_raw_text('SourceId') }} as source_id,
+    try_convert(int, {{ loan_raw_text('TransactionDateId') }}) as transaction_date_id,
+    try_convert(date, {{ loan_raw_text('TransactionDateId') }}, 112) as transaction_date,
+    try_convert(int, {{ loan_raw_text('ValueDateId') }}) as value_date_id,
+    try_convert(date, {{ loan_raw_text('ValueDateId') }}, 112) as value_date,
+    try_convert(int, {{ loan_raw_text('EntryDateID') }}) as entry_date_id,
+    try_convert(date, {{ loan_raw_text('EntryDateID') }}, 112) as entry_date,
+    {{ loan_raw_text('LoanAccountId') }} as loan_account_id,
+    {{ loan_raw_text('TransactionTypeId') }} as transaction_type_id,
+    {{ loan_raw_text('TransactionStatus') }} as transaction_status,
+    {{ loan_raw_text('RectifyStatus') }} as rectify_status,
+    {{ loan_raw_text('TransactionCurrencyId') }} as transaction_currency_id,
+    {{ loan_raw_decimal('TransactionAmount') }} as transaction_amount,
+    {{ loan_raw_decimal('TransactionAmountSEK') }} as transaction_amount_sek,
+    {{ loan_raw_text('ExchangeRateId') }} as exchange_rate_id,
+    try_convert(datetime2(7), {{ loan_raw_text('TransactionDateTime') }}, 126) as transaction_date_time,
+    try_convert(bit, {{ loan_raw_text('IsDirectDebit') }}) as is_direct_debit,
+    {{ loan_raw_text('GLAccount') }} as gl_account,
+    {{ loan_raw_text('EventName') }} as event_name,
+    {{ loan_raw_text('InvoiceId') }} as invoice_id
+from {{ source('raw', 'loan_transaction') }}
