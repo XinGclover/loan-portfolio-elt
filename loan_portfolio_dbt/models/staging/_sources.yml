@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: LoanPortfolio batch tables published by SSIS.
+    tables:
+      - name: loan_account
+        identifier: Loan_Account
+      - name: loan_balance
+        identifier: Loan_Balance
+      - name: loan_transaction
+        identifier: Loan_Transaction
