@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per calendar date.
+    columns:
+      - name: date_key
+        description: Calendar date as a YYYYMMDD integer.
+        data_tests: [not_null, unique]
+      - name: full_date
+        data_tests: [not_null, unique]
+
+  - name: dim_loan_account
+    description: One row per observed loan account version, including history.
+    columns:
+      - name: loan_account_key
+        description: Unique key for one account version.
+        data_tests: [not_null, unique]
+
+      - name: source_id
+        description: Identifier of the source system.
+        data_tests: [not_null]
+
+      - name: loan_account_id
+        description: Identifier of the loan account within its source system.
+        data_tests: [not_null]
+
+      - name: valid_from
+        description: Start of the observed version.
+        data_tests: [not_null]
+
+      - name: valid_to
+        description: End of the observed version. Null for the current version.
+
+      - name: is_current
+        description: Indicates whether this is the current account version.
+        data_tests: [not_null]
+
+  - name: fact_loan_transaction
+    description: One row per source transaction record.
+    columns:
+      - name: source_id
+        data_tests: [not_null]
+      - name: loan_account_transaction_id
+        data_tests: [not_null]
+      - name: transaction_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: loan_account_key
+        description: The current account version resolved at build time.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_loan_account')
+                field: loan_account_key
+      - name: transaction_amount_sek
+        description: Transaction amount in SEK.
+
+  - name: fact_loan_balance
+    description: One row per source balance snapshot record.
+    columns:
+      - name: source_id
+        data_tests: [not_null]
+      - name: loan_account_balance_id
+        data_tests: [not_null]
+      - name: balance_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: loan_account_key
+        description: The current account version resolved at build time.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_loan_account')
+                field: loan_account_key
+      - name: balance_sek
+        description: Balance in SEK at the snapshot date.
