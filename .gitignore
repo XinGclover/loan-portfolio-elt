@@ -11,6 +11,7 @@
 .env
 .env.*
 !.env.example
+dbt.env
 
 # Python caches and tooling caches
 __pycache__/
