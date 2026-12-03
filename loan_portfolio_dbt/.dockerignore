@@ -1,0 +1,13 @@
+# Local environment files and templates
+.env
+.env.*
+*.env
+*.env.example
+
+# Local Python environment
+.venv/
+
+# Generated dbt files
+target/
+logs/
+dbt_packages/
