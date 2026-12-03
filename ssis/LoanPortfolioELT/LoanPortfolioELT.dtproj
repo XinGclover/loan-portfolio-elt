@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">LAPTOP-86DU2IRD</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAEa6/KQzCM0SWYiLaEHAjXQAAAAACAAAAAAAQZgAAAAEAACAAAABV9rIlfw6EYc0NuXOD4/qQptdqrUGSYfh8O4/QpSsg7AAAAAAOgAAAAAIAACAAAAA8h0edY+Ey4f1aeE7mXisJIoTI+oAJvKYzFtiTKkLr1ZAAAABbCmfEgTsYilLAQE4zePTcUr5dGC4ZqaNE9zLtGLGMQzzw4DoIYAiCrOfMop5dSHuPIZad4bWvKNMo+E4Bh18IoCfsZlVCiBvSyO00r7dM03ulwZufKN7K38+eLqX54FJ64j7f8iHdPzVJ7JYICWOff++/nYQMutrVwIa1mzbp+/LtannCG5o+6q1LBi867C5AAAAA1tu3Mz3fHWBH7iG5WqI5HDynywfkcMB1Hk1aqgMiPQSTto+6wKiMd+koKvco8fVV2gk2++077z4R4mzdtxcJXg==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAEa6/KQzCM0SWYiLaEHAjXQAAAAACAAAAAAAQZgAAAAEAACAAAACzMYGplBWg4xQ3gnn4au9RoqsB4SunmsyRVaBdxf0FRAAAAAAOgAAAAAIAACAAAABLu3HbjyN0Pw0qZ35cP6BhahKfHPZKSZ2o2Zl7NY4H7ZAAAABhM5QQKMrlwWqCBAhubwiO/OGTdu/yknZmxLEFrT6K9i/36WmtmjA7KeEMpVnMA83cvC7RKKeQNNnMT5S1ScUzPVTOC8Sv2/Ru2b1XJqXfc+6fmROP0o4hWW1XmZwu/X6475KiycWoF4uo5xvaaYrFfu8L9W+nNn3GHLZDpkjJ2Xvjqbc30luZRnZq/WTd+oFAAAAA6r2yQMOvcZJLeDieZcczJ6rUQXS48JUlO4m3aUsJKcOX5y2uVO/tFYpZQ3KdJ+kZ1j2KTfRstaU2q6LUK78egA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -42,10 +42,10 @@
                 <SSIS:Property SSIS:Name="Name">ELT</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">24</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">34</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{B6270888-278C-45B5-87A1-8F3A36A3841F}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{1ADA88B6-E1D6-42A0-9633-10FCFDA1A58E}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -63,6 +63,34 @@
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Value">C:\Users\cindy\source\repos\loan-portfolio-elt\data</SSIS:Property>
+                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+                  </SSIS:Properties>
+                </SSIS:Parameter>
+                <SSIS:Parameter SSIS:Name="DbtEnvFile">
+                  <SSIS:Properties>
+                    <SSIS:Property SSIS:Name="ID">{172C4FF6-C117-4761-A970-F5B52B89DD08}</SSIS:Property>
+                    <SSIS:Property SSIS:Name="CreationName">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="Description">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\Users\cindy\source\repos\loan-portfolio-elt\dbt.env</SSIS:Property>
+                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+                  </SSIS:Properties>
+                </SSIS:Parameter>
+                <SSIS:Parameter SSIS:Name="DockerExecutable">
+                  <SSIS:Properties>
+                    <SSIS:Property SSIS:Name="ID">{342D5F33-2674-4092-93E4-6D6F021BCB9B}</SSIS:Property>
+                    <SSIS:Property SSIS:Name="CreationName">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="Description">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\Users\cindy\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -213,6 +241,8 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -393,6 +423,8 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -869,6 +901,8 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>

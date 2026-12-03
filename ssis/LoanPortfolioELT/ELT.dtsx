@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="ELT"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{34D34B42-C92D-471E-AF89-630611F00270}">
+  DTS:VersionBuild="34"
+  DTS:VersionGUID="{1ADA88B6-E1D6-42A0-9633-10FCFDA1A58E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -729,6 +729,24 @@
         DTS:DataType="8"
         DTS:Name="ParameterValue">C:\Users\cindy\source\repos\loan-portfolio-elt\data</DTS:Property>
     </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{172C4FF6-C117-4761-A970-F5B52B89DD08}"
+      DTS:ObjectName="DbtEnvFile">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\Users\cindy\source\repos\loan-portfolio-elt\dbt.env</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{342D5F33-2674-4092-93E4-6D6F021BCB9B}"
+      DTS:ObjectName="DockerExecutable">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\Users\cindy\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe</DTS:Property>
+    </DTS:PackageParameter>
   </DTS:PackageParameters>
   <DTS:Variables>
     <DTS:Variable
@@ -742,6 +760,27 @@
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Build dbt Models"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{691F07C8-BF9E-434C-95A5-872CAEE5236E}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Build dbt Models"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">"run --pull=missing --rm --env-file \"" + @[$Package::DbtEnvFile]  + "\" cloverxin/loan-portfolio-dbt:1.0 build"</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Executable">@[$Package::DockerExecutable]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Users\cindy\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe"
+          Arguments="run --pull=missing --rm --env-file &quot;C:\Users\cindy\source\repos\loan-portfolio-elt\dbt.env&quot; cloverxin/loan-portfolio-dbt:1.0 build" />
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Create LoanPortfolio DB"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
@@ -785,7 +824,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Mark Load Failed"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -809,7 +848,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Mark Load Succeeded"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -1057,6 +1096,14 @@
       DTS:ObjectName="Constraint 4"
       DTS:To="Package\Mark Load Failed"
       DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{9A05F404-FCFE-4A53-BCCF-E9C5F467C26D}"
+      DTS:From="Package\Mark Load Succeeded"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Build dbt Models" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -1078,66 +1125,18 @@
           Size="164,41.6"
           Id="Package\Create Raw tables"
           TopLeft="402.85714371472,31.3529411489885" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="301.200000234161,53.6823529123538">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="101.657143480559,0"
-              Start="0,0"
-              End="94.1571434805587,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="94.1571434805587,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Build dbt Models"
+          TopLeft="187.400000393817,569.623529123538" />
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Mark Load Failed"
+          TopLeft="416.171429419883,489.235293730887" />
         <NodeLayout
           Size="162.4,41.6"
-          Id="Package\Start Load Log"
-          TopLeft="305.714286365071,105.529411672205" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="484.85714371472,72.9529411489885">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-97.9428573496488,32.5764705232167"
-              Start="0,0"
-              End="-97.9428573496488,25.0764705232167">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.2882352616084" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.2882352616084"
-                    Point2="0,16.2882352616084"
-                    Point3="-4,16.2882352616084" />
-                  <mssgle:LineSegment
-                    End="-93.9428573496488,16.2882352616084" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-93.9428573496488,16.2882352616084"
-                    Point2="-97.9428573496488,16.2882352616084"
-                    Point3="-97.9428573496488,20.2882352616084" />
-                  <mssgle:LineSegment
-                    End="-97.9428573496488,25.0764705232167" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Id="Package\Mark Load Succeeded"
+          TopLeft="190.514286109623,487.882352513529" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
@@ -1154,6 +1153,10 @@
           Size="207.2,41.6"
           Id="Package\Sequence Container - Load Raw Batch\Load Loan Transaction CSV"
           TopLeft="461.428572538556,76.8705879631545" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Sequence Container - Load Raw Batch\Publish Raw Batch"
+          TopLeft="246.257143469915,167.72941141012" />
         <EdgeLayout
           Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint]"
           TopLeft="284.057143555065,45.5999998632599">
@@ -1244,10 +1247,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Sequence Container - Load Raw Batch\Publish Raw Batch"
-          TopLeft="246.257143469915,167.72941141012" />
         <EdgeLayout
           Id="Package\Sequence Container - Load Raw Batch.PrecedenceConstraints[Constraint 3]"
           TopLeft="115.371428887698,117.705882081472">
@@ -1345,6 +1344,66 @@
           Size="685.6,276.8"
           Id="Package\Sequence Container - Load Raw Batch"
           TopLeft="46.4285715274054,177.411764550374" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Start Load Log"
+          TopLeft="305.714286365071,105.529411672205" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="301.200000234161,53.6823529123538">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="101.657143480559,0"
+              Start="0,0"
+              End="94.1571434805587,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="94.1571434805587,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="484.85714371472,72.9529411489885">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-97.9428573496488,32.5764705232167"
+              Start="0,0"
+              End="-97.9428573496488,25.0764705232167">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2882352616084" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2882352616084"
+                    Point2="0,16.2882352616084"
+                    Point3="-4,16.2882352616084" />
+                  <mssgle:LineSegment
+                    End="-93.9428573496488,16.2882352616084" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-93.9428573496488,16.2882352616084"
+                    Point2="-97.9428573496488,16.2882352616084"
+                    Point3="-97.9428573496488,20.2882352616084" />
+                  <mssgle:LineSegment
+                    End="-97.9428573496488,25.0764705232167" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="388.071428946238,147.129411672205">
@@ -1367,24 +1426,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\Mark Load Succeeded"
-          TopLeft="191.228571825429,496.294117212038" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="274.36190500975,454.211764550374">
+          TopLeft="274.004762151847,454.211764550374">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,42.0823526616638"
+              EndConnector="0,33.6705879631548"
               Start="0,0"
-              End="0,34.5823526616638">
+              End="0,26.1705879631548">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.5823526616638" />
+                    End="0,26.1705879631548" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1393,32 +1448,50 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="158.4,41.6"
-          Id="Package\Mark Load Failed"
-          TopLeft="416.171429419883,497.647058429396" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="498.766667140311,454.211764550374">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.4352938790224"
+              EndConnector="0,35.0235291805128"
               Start="0,0"
-              End="0,35.9352938790224">
+              End="0,27.5235291805128">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.9352938790224" />
+                    End="0,27.5235291805128" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-15.24134765625,13.0931352207612,30.4826953125,9.7490234375"
+              BoundingBox="-15.24134765625,8.88725287150638,30.4826953125,9.7490234375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="268.55714325172,529.482352513529">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.141176610009"
+              Start="0,0"
+              End="0,32.641176610009">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.641176610009" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
