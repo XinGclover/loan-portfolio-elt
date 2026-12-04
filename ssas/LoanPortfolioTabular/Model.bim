@@ -271,7 +271,8 @@
               "    HASONEVALUE('dbt dim_date'[date_key]),",
               "    SUM('dbt fact_loan_balance'[balance_sek])",
               ")"
-            ]
+            ],
+            "displayFolder": "Loan Balance"
           },
           {
             "name": "Closing Loan Balance SEK",
@@ -284,19 +285,23 @@
               "        SUM('dbt fact_loan_balance'[balance_sek]),",
               "        'dbt fact_loan_balance'[balance_date_key] = LastBalanceDate",
               "    )"
-            ]
+            ],
+            "displayFolder": "Loan Balance"
           },
           {
             "name": "Balance Row Count",
-            "expression": " COUNTROWS('dbt fact_loan_balance')"
+            "expression": " COUNTROWS('dbt fact_loan_balance')",
+            "displayFolder": "Data Checks"
           },
           {
             "name": "Latest Balance Date Key",
-            "expression": " MAX('dbt fact_loan_balance'[balance_date_key])"
+            "expression": " MAX('dbt fact_loan_balance'[balance_date_key])",
+            "displayFolder": "Data Checks"
           },
           {
             "name": "Balance Raw Sum SEK",
-            "expression": " SUM('dbt fact_loan_balance'[balance_sek])"
+            "expression": " SUM('dbt fact_loan_balance'[balance_sek])",
+            "displayFolder": "Data Checks"
           }
         ]
       },
@@ -358,11 +363,13 @@
         "measures": [
           {
             "name": "Total Transaction Amount SEK",
-            "expression": " SUM('dbt fact_loan_transaction'[transaction_amount_sek])"
+            "expression": " SUM('dbt fact_loan_transaction'[transaction_amount_sek])",
+            "displayFolder": "Transactions"
           },
           {
             "name": "Transaction Count",
-            "expression": " COUNTROWS('dbt fact_loan_transaction')"
+            "expression": " COUNTROWS('dbt fact_loan_transaction')",
+            "displayFolder": "Transactions"
           },
           {
             "name": "Positive Transaction Amount SEK",
@@ -372,7 +379,8 @@
               "    [Total Transaction Amount SEK],",
               "    'dbt fact_loan_transaction'[transaction_amount_sek] > 0",
               ")"
-            ]
+            ],
+            "displayFolder": "Transactions"
           },
           {
             "name": "Negative Transaction Amount SEK",
@@ -382,7 +390,8 @@
               "    [Total Transaction Amount SEK],",
               "    'dbt fact_loan_transaction'[transaction_amount_sek] < 0",
               ")"
-            ]
+            ],
+            "displayFolder": "Transactions"
           }
         ]
       }
