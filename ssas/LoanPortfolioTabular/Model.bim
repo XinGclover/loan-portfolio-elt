@@ -107,6 +107,28 @@
               ]
             }
           }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "year_number",
+                "ordinal": 0,
+                "column": "year_number"
+              },
+              {
+                "name": "month_number",
+                "ordinal": 1,
+                "column": "month_number"
+              },
+              {
+                "name": "day_number",
+                "ordinal": 2,
+                "column": "day_number"
+              }
+            ]
+          }
         ]
       },
       {
