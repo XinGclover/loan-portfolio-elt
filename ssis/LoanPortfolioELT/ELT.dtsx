@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="ELT"
   DTS:PackageType="5"
-  DTS:VersionBuild="34"
-  DTS:VersionGUID="{1ADA88B6-E1D6-42A0-9633-10FCFDA1A58E}">
+  DTS:VersionBuild="47"
+  DTS:VersionGUID="{1560B47F-B7E7-4596-B841-FD8A0A77E73E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -454,6 +454,18 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SSAS_LoanPortfolioTabular]"
+      DTS:CreationName="MSOLAP100"
+      DTS:DTSID="{FCB8C221-6E32-41B7-9E7B-387F953FF6F0}"
+      DTS:ObjectName="SSAS_LoanPortfolioTabular">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Data Source=localhost;Provider=MSOLAP.8;Integrated Security=SSPI;Impersonation Level=Impersonate;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Transaction Connection]"
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{465AD969-860C-44D9-8FDF-F10864256673}"
@@ -478,7 +490,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="LoanAccountTransactionId"
-              DTS:DTSID="{68BBB097-82AB-42A2-A408-AF80DEF47FDD}"
+              DTS:DTSID="{EE033ADE-61C2-405C-9755-6FB90D252E17}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -487,7 +499,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SourceId"
-              DTS:DTSID="{8CD050B3-29B0-4718-837D-9405F4EEC5D8}"
+              DTS:DTSID="{3D681379-DB98-4EDE-9F43-4A7E89E30469}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -496,7 +508,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionDateId"
-              DTS:DTSID="{B0AA6DF0-9C5F-440B-A4A7-C694D3B7A434}"
+              DTS:DTSID="{F52C3531-5478-42E9-9A86-7BEABB68357F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -505,7 +517,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ValueDateId"
-              DTS:DTSID="{29A556FC-9497-4B7D-AD48-A933EDECD50B}"
+              DTS:DTSID="{790F7212-5FC3-4F07-A8BB-279E24132F41}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -514,7 +526,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="EntryDateID"
-              DTS:DTSID="{A6C98A75-39BD-4B28-ABB6-C67A440BCC1E}"
+              DTS:DTSID="{6E349EC9-37FE-49AE-BDD5-723F6E3C5E0A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -523,7 +535,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="LoanAccountId"
-              DTS:DTSID="{7A7F2594-258B-4385-A86D-E1010C30ECB8}"
+              DTS:DTSID="{2AC6AF78-698F-4EFF-9F92-22DA24FBD417}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -532,7 +544,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionTypeId"
-              DTS:DTSID="{70B5FCE5-54B5-4571-8621-485FBF287A03}"
+              DTS:DTSID="{C2EBB7CD-80FE-468C-8D13-E909F7696BDC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -541,7 +553,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionStatus"
-              DTS:DTSID="{6BA09129-42A9-47AA-97BC-0A7771207FC7}"
+              DTS:DTSID="{3C8A25FC-0FA7-486C-A526-57734764C1C1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -550,7 +562,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="RectifyStatus"
-              DTS:DTSID="{BDB503B4-2A6F-471E-BEE2-CC12C6B62D4E}"
+              DTS:DTSID="{697D498E-DB09-4A52-AC4D-85CDFA184518}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -559,7 +571,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionCurrencyId"
-              DTS:DTSID="{02B5E9EC-D106-4163-A5E4-E1854D4F1DA2}"
+              DTS:DTSID="{852CB5DE-5C16-47A9-9AFC-B0BBC05BA9BA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -568,7 +580,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionAmount"
-              DTS:DTSID="{67319D16-2F84-441E-BE68-40A0ABA9E21D}"
+              DTS:DTSID="{E66BA6DB-21EA-4F3D-9C86-2B603DB4CAD5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -577,7 +589,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionAmountSEK"
-              DTS:DTSID="{C2354D03-0316-47A0-BF24-0AF77D11E47A}"
+              DTS:DTSID="{64874C48-885C-4438-82B8-883E746BC5FE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -586,7 +598,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterpartClearingNumber"
-              DTS:DTSID="{7D873E63-AB44-40F7-9534-9699F24DDFC3}"
+              DTS:DTSID="{C6601AE4-9A23-430F-BF9B-5904B875AC2C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -595,7 +607,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterPartBic"
-              DTS:DTSID="{F54BC435-E202-4271-BE62-C443E97A379C}"
+              DTS:DTSID="{89E2B968-3B9A-4341-AF95-4DE754E2070A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -604,7 +616,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterPartIban"
-              DTS:DTSID="{F77776C3-1615-425E-9170-EDD88C4D5DA3}"
+              DTS:DTSID="{DAF58E33-E677-43E9-BE91-3395A191A1D2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -613,7 +625,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionReference"
-              DTS:DTSID="{ADE90287-A8D6-45A3-B2AA-4E90C322EDE7}"
+              DTS:DTSID="{C9C3A9AB-E728-46B3-8EA9-B7C25177D2EF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -622,7 +634,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ExchangeRateId"
-              DTS:DTSID="{9B88D537-7ED0-4B85-A746-3A49098022B8}"
+              DTS:DTSID="{CF409482-CE1D-451D-9049-550D7D49E16A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -631,7 +643,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionText"
-              DTS:DTSID="{2B10D487-3768-4A9B-B6E7-1795CFCD9340}"
+              DTS:DTSID="{9C2BE495-A02B-4938-A067-158F25070656}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -640,7 +652,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="AccountServicerReference"
-              DTS:DTSID="{9D736627-3DD0-4BEF-81BE-46E8A7739A74}"
+              DTS:DTSID="{D981B4C6-B4F4-417F-9FE3-4338B8F858EA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -649,7 +661,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterPartId"
-              DTS:DTSID="{CC0878C4-BAEF-4C0D-80BF-EE3D256F94AA}"
+              DTS:DTSID="{162897F4-C991-4F34-B721-8A8E34E29D49}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -658,7 +670,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterPartAccountNumber"
-              DTS:DTSID="{E9A4B22C-F8CD-441C-8A90-7CCE4FDB15D4}"
+              DTS:DTSID="{0A01B594-8870-41EB-A01B-F0F6A4EB855F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -667,7 +679,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CounterPartBankName"
-              DTS:DTSID="{DD4B135B-C0DD-4615-BBAE-EF377BA0D194}"
+              DTS:DTSID="{E3BECB4A-F99F-484A-97BC-735C3518FFDF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -676,7 +688,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TransactionDateTime"
-              DTS:DTSID="{A555640C-90D6-49CD-B9B5-85D70588789E}"
+              DTS:DTSID="{166DD863-46B2-4F8B-B44E-D7A5988779FF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -685,7 +697,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="IsDirectDebit"
-              DTS:DTSID="{376DD2C7-5047-443E-8165-F1A643B29D2F}"
+              DTS:DTSID="{940A931C-0EF0-44DB-99A8-B484A8A748EF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -694,7 +706,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="GLAccount"
-              DTS:DTSID="{891510C5-CC9B-4419-903F-1F512AEF7B44}"
+              DTS:DTSID="{1A1D1191-5FF1-4B0B-BE78-809602666F49}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -703,7 +715,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="EventName"
-              DTS:DTSID="{7B0881B4-8D95-4AF4-A5B0-8EFB5E7E3FCE}"
+              DTS:DTSID="{9FB22736-7A4D-446D-BF2F-DE57A1EDFEF1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -712,7 +724,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="InvoiceId"
-              DTS:DTSID="{A48C8027-D436-4935-89DB-CB96745F92FD}"
+              DTS:DTSID="{01D1BA37-E65F-4E9A-BEBC-4666BCB78766}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -746,6 +758,24 @@
       <DTS:Property
         DTS:DataType="8"
         DTS:Name="ParameterValue">C:\Users\cindy\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{1D2664CD-184D-42FC-BDA1-7AA971B0542F}"
+      DTS:ObjectName="SsasDatabaseFilePath">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\Users\cindy\source\repos\loan-portfolio-elt\ssas\LoanPortfolioTabular\bin\Model.asdatabase</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{84677E50-A80D-48A5-8309-40C95657315B}"
+      DTS:ObjectName="SsasDeploymentExePath">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Microsoft.AnalysisServices.Deployment.exe</DTS:Property>
     </DTS:PackageParameter>
   </DTS:PackageParameters>
   <DTS:Variables>
@@ -816,6 +846,44 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Deploy SSAS Model"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{1C63E28B-375B-4EA8-A703-498FE2D835F3}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Deploy SSAS Model"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">"\"" + @[$Package::SsasDatabaseFilePath]  + "\" /s"</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Executable">@[$Package::SsasDeploymentExePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\Microsoft.AnalysisServices.Deployment.exe"
+          Arguments="&quot;C:\Users\cindy\source\repos\loan-portfolio-elt\ssas\LoanPortfolioTabular\bin\Model.asdatabase&quot; /s" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Grant SSAS Read Access"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D8182789-7BE8-4720-AF9F-A930AD990485}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Grant SSAS Read Access"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+          SQLTask:SqlStatementSource="USE [master];&#xA;&#xA;IF SUSER_ID(N'NT SERVICE\MSSQLServerOLAPService') IS NULL&#xA;    CREATE LOGIN [NT SERVICE\MSSQLServerOLAPService] FROM WINDOWS;&#xA;&#xA;USE [LoanPortfolio];&#xA;&#xA;IF USER_ID(N'NT SERVICE\MSSQLServerOLAPService') IS NULL&#xA;    CREATE USER [NT SERVICE\MSSQLServerOLAPService]&#xA;    FOR LOGIN [NT SERVICE\MSSQLServerOLAPService];&#xA;&#xA;GRANT SELECT ON SCHEMA::[dbt] TO [NT SERVICE\MSSQLServerOLAPService];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Mark Load Failed"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -861,6 +929,23 @@
             SQLTask:DataType="3"
             SQLTask:ParameterSize="-1" />
         </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Process SSAS Model"
+      DTS:CreationName="Microsoft.ASExecuteDDLTask"
+      DTS:Description="Analysis Services Execute DDL Task"
+      DTS:DTSID="{8AADAB6C-27BC-4C26-9B17-7E1D7613DCAB}"
+      DTS:ExecutableType="Microsoft.ASExecuteDDLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Process SSAS Model"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ASDdlData
+          ConnectionName="SSAS_LoanPortfolioTabular"
+          SourceType="DirectInput"
+          Source="{&#xA;  &quot;refresh&quot;: {&#xA;    &quot;type&quot;: &quot;full&quot;,&#xA;    &quot;objects&quot;: [&#xA;      { &quot;database&quot;: &quot;LoanPortfolioTabular&quot; }&#xA;    ]&#xA;  }&#xA;}" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -1104,6 +1189,30 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
       DTS:To="Package\Build dbt Models" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{5C4A612D-AC6A-499B-BA3D-7CD8728F0068}"
+      DTS:From="Package\Grant SSAS Read Access"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Deploy SSAS Model" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{FEE2B7E4-9E4E-428B-B28B-0E4324BC70AF}"
+      DTS:From="Package\Deploy SSAS Model"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Process SSAS Model" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{22785A69-B10C-4A30-BDD0-EB7ABB241576}"
+      DTS:From="Package\Build dbt Models"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\Grant SSAS Read Access" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -1118,6 +1227,10 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="156,41.6"
+          Id="Package\Build dbt Models"
+          TopLeft="188.114286109623,561.976470306711" />
+        <NodeLayout
           Size="191.2,41.6"
           Id="Package\Create LoanPortfolio DB"
           TopLeft="110.000000234161,34.4117646757191" />
@@ -1125,10 +1238,6 @@
           Size="164,41.6"
           Id="Package\Create Raw tables"
           TopLeft="402.85714371472,31.3529411489885" />
-        <NodeLayout
-          Size="156,41.6"
-          Id="Package\Build dbt Models"
-          TopLeft="187.400000393817,569.623529123538" />
         <NodeLayout
           Size="158.4,41.6"
           Id="Package\Mark Load Failed"
@@ -1474,18 +1583,96 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="268.55714325172,529.482352513529">
+          TopLeft="268.914286109623,529.482352513529">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,40.141176610009"
+              EndConnector="0,32.4941177931825"
               Start="0,0"
-              End="0,32.641176610009">
+              End="0,24.9941177931825">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.641176610009" />
+                    End="0,24.9941177931825" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Deploy SSAS Model"
+          TopLeft="428.114286620519,637.352940898299" />
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\Process SSAS Model"
+          TopLeft="185.971428962204,637.623529214698" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="428.114286620519,658.288235056498">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-69.3428576583155,0"
+              Start="0,0"
+              End="-61.8428576583155,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-61.8428576583155,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Grant SSAS Read Access"
+          TopLeft="418.571429462457,561.423529271673" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="344.114286109623,582.499999789192">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="74.457143352834,0"
+              Start="0,0"
+              End="66.957143352834,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="66.957143352834,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="514.142858041488,603.023529271673">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.3294116266252"
+              Start="0,0"
+              End="0,26.8294116266252">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.8294116266252" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1497,5 +1684,9 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[SSAS_LoanPortfolioTabular]">
+    <ProjectReferenceName></ProjectReferenceName>
+  </ConnectionManager>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
