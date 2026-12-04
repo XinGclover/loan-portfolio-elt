@@ -419,9 +419,9 @@
         "toColumn": "date_key"
       },
       {
-        "name": "fb42e321-a908-4966-af4c-99f665d78cfc",
+        "name": "1f7bdf31-e3ee-4ad4-913d-5e0c70e61396",
         "fromTable": "dbt fact_loan_balance",
-        "fromColumn": "loan_account_key",
+        "fromColumn": "balance_date_key",
         "toTable": "dbt dim_date",
         "toColumn": "date_key"
       }
