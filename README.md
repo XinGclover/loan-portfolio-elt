@@ -4,6 +4,15 @@ Nackademin Data Engineering · Assignment 2 – End-to-End ETL
 
 This project turns three CSV extracts for loan accounts, balances, and transactions into a Power BI report. SSIS loads the extracts into SQL Server and orchestrates the pipeline. dbt runs in a Docker container and builds the analytical tables in SQL Server. SSAS Tabular provides the semantic model, and Power BI queries it through a live connection.
 
+## Review and run the project
+
+The submission ZIP includes the SSIS and SSAS source projects, the Power BI
+report, and screenshots of the SSIS Control Flow, SSAS model diagram, and
+Power BI dashboard.
+
+To run the full pipeline, follow the
+[setup and execution instructions on GitHub](https://github.com/XinGclover/loan-portfolio-elt#operations).
+
 ## Architecture
 
 Solid arrows show data flow. Dashed arrows show orchestration, image retrieval, and deployment.
