@@ -183,7 +183,7 @@ Build the `LoanPortfolioTabular` project to generate `Model.asdatabase` and its 
 
 Check the deployment files for the actual SSAS server, the target database `LoanPortfolioTabular`, and the SQL Server data source. Use **Do Not Process** for deployment when the following SSIS task handles processing. `Deploy SSAS Model` calls the Deployment Utility in silent mode using `/s`.
 
-#### SSIS package parameters
+#### SSIS package parameters and variables
 
 Open `ELT.dtsx` in Visual Studio and select the **Parameters** tab.
 Update the **Value** column for each parameter to match the Windows
@@ -199,6 +199,18 @@ Enter the full paths without surrounding quotation marks.
 | `SsasDeploymentExePath` | Full path to `Microsoft.AnalysisServices.Deployment.exe` in the local SSMS installation. | `<SSMS install folder>\Common7\IDE\Microsoft.AnalysisServices.Deployment.exe` |
 
 Keep `dbt.env` outside version control.
+
+Project-level parameters are stored in `Project.params`. The package-level
+parameters listed above and the variables below are stored in `ELT.dtsx`.
+
+Open `ELT.dtsx` in Visual Studio and select **SSIS → Variables** to view the
+package variables. Both variables have `ELT` scope and are available to tasks
+throughout the package.
+
+| Variable | Data type | Purpose |
+| --- | --- | --- |
+| `User::DbtLogin` | `String` | Holds the SQL Server login name used by dbt. |
+| `User::LoadingLogId` | `Int32` | Holds the ID of the current `dbo.LoadingLog` entry so the package can update that row when the raw load succeeds or fails. The design-time value is `0`. |
 
 #### SSIS connection managers
 
