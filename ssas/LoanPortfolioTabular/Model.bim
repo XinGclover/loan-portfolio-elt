@@ -1,0 +1,437 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;LoanPortfolio",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "LoanPortfolio"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "dbt dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date"
+          },
+          {
+            "name": "day_number",
+            "dataType": "int64",
+            "sourceColumn": "day_number"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week"
+          },
+          {
+            "name": "day_of_year",
+            "dataType": "int64",
+            "sourceColumn": "day_of_year"
+          },
+          {
+            "name": "week_of_year",
+            "dataType": "int64",
+            "sourceColumn": "week_of_year"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "sourceColumn": "month_number"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name"
+          },
+          {
+            "name": "quarter_number",
+            "dataType": "int64",
+            "sourceColumn": "quarter_number"
+          },
+          {
+            "name": "quarter_name",
+            "dataType": "string",
+            "sourceColumn": "quarter_name"
+          },
+          {
+            "name": "year_number",
+            "dataType": "int64",
+            "sourceColumn": "year_number"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;LoanPortfolio\",",
+                "    dbt_dim_date = Source{[Schema=\"dbt\",Item=\"dim_date\"]}[Data]",
+                "in",
+                "    dbt_dim_date"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "year_number",
+                "ordinal": 0,
+                "column": "year_number"
+              },
+              {
+                "name": "month_number",
+                "ordinal": 1,
+                "column": "month_number"
+              },
+              {
+                "name": "day_number",
+                "ordinal": 2,
+                "column": "day_number"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dbt dim_loan_account",
+        "columns": [
+          {
+            "name": "loan_account_key",
+            "dataType": "string",
+            "sourceColumn": "loan_account_key"
+          },
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id"
+          },
+          {
+            "name": "loan_account_id",
+            "dataType": "string",
+            "sourceColumn": "loan_account_id"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id"
+          },
+          {
+            "name": "product",
+            "dataType": "string",
+            "sourceColumn": "product"
+          },
+          {
+            "name": "account_currency",
+            "dataType": "string",
+            "sourceColumn": "account_currency"
+          },
+          {
+            "name": "open_date",
+            "dataType": "dateTime",
+            "sourceColumn": "open_date"
+          },
+          {
+            "name": "cancelled_date",
+            "dataType": "dateTime",
+            "sourceColumn": "cancelled_date"
+          },
+          {
+            "name": "valid_from",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_from"
+          },
+          {
+            "name": "valid_to",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_to"
+          },
+          {
+            "name": "is_current",
+            "dataType": "boolean",
+            "sourceColumn": "is_current"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;LoanPortfolio\",",
+                "    dbt_dim_loan_account = Source{[Schema=\"dbt\",Item=\"dim_loan_account\"]}[Data]",
+                "in",
+                "    dbt_dim_loan_account"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dbt fact_loan_balance",
+        "columns": [
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id"
+          },
+          {
+            "name": "loan_account_balance_id",
+            "dataType": "string",
+            "sourceColumn": "loan_account_balance_id"
+          },
+          {
+            "name": "loan_account_id",
+            "dataType": "string",
+            "sourceColumn": "loan_account_id"
+          },
+          {
+            "name": "loan_account_key",
+            "dataType": "string",
+            "sourceColumn": "loan_account_key"
+          },
+          {
+            "name": "balance_date_key",
+            "dataType": "int64",
+            "sourceColumn": "balance_date_key"
+          },
+          {
+            "name": "account_currency_id",
+            "dataType": "string",
+            "sourceColumn": "account_currency_id"
+          },
+          {
+            "name": "balance_sek",
+            "dataType": "double",
+            "sourceColumn": "balance_sek"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;LoanPortfolio\",",
+                "    dbt_fact_loan_balance = Source{[Schema=\"dbt\",Item=\"fact_loan_balance\"]}[Data]",
+                "in",
+                "    dbt_fact_loan_balance"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Loan Balance on Single Date SEK",
+            "expression": [
+              "",
+              "IF(",
+              "    HASONEVALUE('dbt dim_date'[date_key]),",
+              "    SUM('dbt fact_loan_balance'[balance_sek])",
+              ")"
+            ],
+            "displayFolder": "Loan Balance"
+          },
+          {
+            "name": "Closing Loan Balance SEK",
+            "expression": [
+              "",
+              "VAR LastBalanceDate =",
+              "    MAX('dbt fact_loan_balance'[balance_date_key])",
+              "RETURN",
+              "    CALCULATE(",
+              "        SUM('dbt fact_loan_balance'[balance_sek]),",
+              "        'dbt fact_loan_balance'[balance_date_key] = LastBalanceDate",
+              "    )"
+            ],
+            "displayFolder": "Loan Balance"
+          },
+          {
+            "name": "Balance Row Count",
+            "expression": " COUNTROWS('dbt fact_loan_balance')",
+            "displayFolder": "Data Checks"
+          },
+          {
+            "name": "Latest Balance Date Key",
+            "expression": " MAX('dbt fact_loan_balance'[balance_date_key])",
+            "displayFolder": "Data Checks"
+          },
+          {
+            "name": "Balance Raw Sum SEK",
+            "expression": " SUM('dbt fact_loan_balance'[balance_sek])",
+            "displayFolder": "Data Checks"
+          }
+        ]
+      },
+      {
+        "name": "dbt fact_loan_transaction",
+        "columns": [
+          {
+            "name": "source_id",
+            "dataType": "string",
+            "sourceColumn": "source_id"
+          },
+          {
+            "name": "loan_account_transaction_id",
+            "dataType": "string",
+            "sourceColumn": "loan_account_transaction_id"
+          },
+          {
+            "name": "loan_account_id",
+            "dataType": "string",
+            "sourceColumn": "loan_account_id"
+          },
+          {
+            "name": "loan_account_key",
+            "dataType": "string",
+            "sourceColumn": "loan_account_key"
+          },
+          {
+            "name": "transaction_date_key",
+            "dataType": "int64",
+            "sourceColumn": "transaction_date_key"
+          },
+          {
+            "name": "transaction_status",
+            "dataType": "string",
+            "sourceColumn": "transaction_status"
+          },
+          {
+            "name": "transaction_amount_sek",
+            "dataType": "double",
+            "sourceColumn": "transaction_amount_sek"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;LoanPortfolio\",",
+                "    dbt_fact_loan_transaction = Source{[Schema=\"dbt\",Item=\"fact_loan_transaction\"]}[Data]",
+                "in",
+                "    dbt_fact_loan_transaction"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Transaction Amount SEK",
+            "expression": " SUM('dbt fact_loan_transaction'[transaction_amount_sek])",
+            "displayFolder": "Transactions"
+          },
+          {
+            "name": "Transaction Count",
+            "expression": " COUNTROWS('dbt fact_loan_transaction')",
+            "displayFolder": "Transactions"
+          },
+          {
+            "name": "Positive Transaction Amount SEK",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Total Transaction Amount SEK],",
+              "    'dbt fact_loan_transaction'[transaction_amount_sek] > 0",
+              ")"
+            ],
+            "displayFolder": "Transactions"
+          },
+          {
+            "name": "Negative Transaction Amount SEK",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Total Transaction Amount SEK],",
+              "    'dbt fact_loan_transaction'[transaction_amount_sek] < 0",
+              ")"
+            ],
+            "displayFolder": "Transactions"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fc8a2547-37d4-4cec-85c3-0ffa5b89739d",
+        "fromTable": "dbt fact_loan_transaction",
+        "fromColumn": "loan_account_key",
+        "toTable": "dbt dim_loan_account",
+        "toColumn": "loan_account_key"
+      },
+      {
+        "name": "1eed6f8c-569f-4035-aa0b-a4cf73c335b7",
+        "fromTable": "dbt fact_loan_balance",
+        "fromColumn": "loan_account_key",
+        "toTable": "dbt dim_loan_account",
+        "toColumn": "loan_account_key"
+      },
+      {
+        "name": "5c93d166-e257-47e6-999e-606aa5dd1d89",
+        "fromTable": "dbt fact_loan_transaction",
+        "fromColumn": "transaction_date_key",
+        "toTable": "dbt dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "1f7bdf31-e3ee-4ad4-913d-5e0c70e61396",
+        "fromTable": "dbt fact_loan_balance",
+        "fromColumn": "balance_date_key",
+        "toTable": "dbt dim_date",
+        "toColumn": "date_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
