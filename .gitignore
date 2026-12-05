@@ -1,6 +1,7 @@
 /data/
 .vs/
 /logs/
+.user.yml
 
 *.dtproj.user
 [Bb]in/
