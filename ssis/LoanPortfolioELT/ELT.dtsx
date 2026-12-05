@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="ELT"
   DTS:PackageType="5"
-  DTS:VersionBuild="47"
-  DTS:VersionGUID="{1560B47F-B7E7-4596-B841-FD8A0A77E73E}">
+  DTS:VersionBuild="56"
+  DTS:VersionGUID="{546680BF-051C-49A8-B87D-4B44F5DFA502}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -781,6 +781,16 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
+      DTS:DTSID="{0551A319-B1ED-444C-8F86-3C1F54FD1176}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DbtLogin">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
       DTS:DTSID="{4C97F458-293E-46F0-B3B7-BCF33A4AE6ED}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
@@ -799,7 +809,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Build dbt Models"
       DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:PropertyExpression
         DTS:Name="Arguments">"run --pull=missing --rm --env-file \"" + @[$Package::DbtEnvFile]  + "\" cloverxin/loan-portfolio-dbt:1.0 build"</DTS:PropertyExpression>
@@ -854,7 +864,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Deploy SSAS Model"
       DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:PropertyExpression
         DTS:Name="Arguments">"\"" + @[$Package::SsasDatabaseFilePath]  + "\" /s"</DTS:PropertyExpression>
@@ -867,6 +877,31 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Grant dbt Access"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4FFE6022-0993-43AA-AFEE-62E95C1EC1AF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Grant dbt Access"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCCFBB11-1573-45E9-89CC-953D47ADC165}"
+          SQLTask:SqlStatementSource="DECLARE @LoginName sysname;&#xA;SET @LoginName = ?;&#xA;&#xA;IF NULLIF(LTRIM(RTRIM(@LoginName)), N'') IS NULL&#xA;    THROW 50001, 'LOAN_DBT_USER is empty. Run Read dbt Login first.', 1;&#xA;&#xA;DECLARE @LoginSid varbinary(85) = SUSER_SID(@LoginName);&#xA;&#xA;IF @LoginSid IS NULL&#xA;    THROW 50002, 'Create the SQL Server login named in LOAN_DBT_USER before running ELT.', 1;&#xA;&#xA;IF SCHEMA_ID(N'dbt') IS NULL&#xA;    EXEC(N'CREATE SCHEMA [dbt] AUTHORIZATION [dbo];');&#xA;&#xA;DECLARE @UserName sysname;&#xA;&#xA;SELECT @UserName = name&#xA;FROM sys.database_principals&#xA;WHERE sid = @LoginSid&#xA;  AND type IN ('S', 'U', 'G');&#xA;&#xA;IF @UserName IS NULL&#xA;BEGIN&#xA;    SET @UserName = @LoginName;&#xA;&#xA;    DECLARE @CreateUserSql nvarchar(max) =&#xA;        N'CREATE USER ' + QUOTENAME(@UserName)&#xA;        + N' FOR LOGIN ' + QUOTENAME(@LoginName) + N';';&#xA;&#xA;    EXEC sys.sp_executesql @CreateUserSql;&#xA;END;&#xA;&#xA;DECLARE @QuotedUser nvarchar(258) = QUOTENAME(@UserName);&#xA;&#xA;DECLARE @GrantSql nvarchar(max) =&#xA;      N'GRANT CONNECT TO ' + @QuotedUser + N';'&#xA;    + N'GRANT SELECT ON SCHEMA::[raw] TO ' + @QuotedUser + N';'&#xA;    + N'GRANT CREATE TABLE, CREATE VIEW TO ' + @QuotedUser + N';'&#xA;    + N'GRANT ALTER, SELECT, INSERT, UPDATE, DELETE ON SCHEMA::[dbt] TO '&#xA;    + @QuotedUser + N';';&#xA;&#xA;EXEC sys.sp_executesql @GrantSql;&#xA;&#xA;SET @GrantSql =&#xA;      N'GRANT VIEW DEFINITION TO ' + @QuotedUser + N';'&#xA;    + N'GRANT SELECT ON OBJECT::[sys].[sql_expression_dependencies] TO '&#xA;    + @QuotedUser + N';';&#xA;&#xA;EXEC sys.sp_executesql @GrantSql;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::DbtLogin"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="128" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Grant SSAS Read Access"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -875,7 +910,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Grant SSAS Read Access"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -892,7 +927,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Mark Load Failed"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -916,7 +951,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="Mark Load Succeeded"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -939,13 +974,572 @@
       DTS:ExecutableType="Microsoft.ASExecuteDDLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Process SSAS Model"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <ASDdlData
           ConnectionName="SSAS_LoanPortfolioTabular"
           SourceType="DirectInput"
           Source="{&#xA;  &quot;refresh&quot;: {&#xA;    &quot;type&quot;: &quot;full&quot;,&#xA;    &quot;objects&quot;: [&#xA;      { &quot;database&quot;: &quot;LoanPortfolioTabular&quot; }&#xA;    ]&#xA;  }&#xA;}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Read dbt Login"
+      DTS:CreationName="Microsoft.ScriptTask"
+      DTS:Description="Script Task"
+      DTS:DTSID="{90B17FAB-75F5-4BC0-B72A-B2EF031199CE}"
+      DTS:ExecutableType="Microsoft.ScriptTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Read dbt Login"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ScriptProject
+          Name="ST_d0440de3c7d94807aba34c395369c5d7"
+          VSTAMajorVersion="17"
+          VSTAMinorVersion="0"
+          Language="CSharp"
+          ReadOnlyVariables="$Package::DbtEnvFile"
+          ReadWriteVariables="User::DbtLogin">
+          <ProjectItem
+            Name="Properties\Resources.resx"
+            Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></ProjectItem>
+          <ProjectItem
+            Name="ST_d0440de3c7d94807aba34c395369c5d7.csproj"
+            Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{29C0C7AE-3B2A-4F11-8197-7AEEDB099377}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ST_d0440de3c7d94807aba34c395369c5d7</RootNamespace>
+    <AssemblyName>ST_d0440de3c7d94807aba34c395369c5d7</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.ManagedDTS, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.ScriptTask, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ScriptMain.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptTask" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_ST170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Settings.Designer.cs"
+            Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_d0440de3c7d94807aba34c395369c5d7.Properties.Settings.get_Default():ST_d0440de3c7d94807aba34c395369c5d7.Properties.Sett" +
+    "ings")]
+
+namespace ST_d0440de3c7d94807aba34c395369c5d7.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}]]></ProjectItem>
+          <ProjectItem
+            Name="ScriptMain.cs"
+            Encoding="UTF8"><![CDATA[using System;
+using System.IO;
+using Microsoft.SqlServer.Dts.Runtime;
+
+namespace ST_d0440de3c7d94807aba34c395369c5d7
+{
+    [Microsoft.SqlServer.Dts.Tasks.ScriptTask.SSISScriptTaskEntryPointAttribute]
+    public partial class ScriptMain : Microsoft.SqlServer.Dts.Tasks.ScriptTask.VSTARTScriptObjectModelBase
+    {
+        public void Main()
+        {
+            const string loginPrefix = "LOAN_DBT_USER=";
+
+            try
+            {
+                string envFilePath = (string)Dts.Variables["$Package::DbtEnvFile"].Value;
+
+                if (string.IsNullOrWhiteSpace(envFilePath))
+                    throw new InvalidOperationException("Set the DbtEnvFile package parameter.");
+
+                string dbtLogin = null;
+
+                foreach (string line in File.ReadLines(envFilePath))
+                {
+                    if (!line.StartsWith(loginPrefix, StringComparison.Ordinal))
+                        continue;
+
+                    if (dbtLogin != null)
+                        throw new InvalidOperationException(
+                            "LOAN_DBT_USER is defined more than once in dbt.env.");
+
+                    dbtLogin = line.Substring(loginPrefix.Length);
+                }
+
+                if (string.IsNullOrWhiteSpace(dbtLogin))
+                    throw new InvalidOperationException(
+                        "LOAN_DBT_USER is missing or empty in dbt.env.");
+
+                Dts.Variables["User::DbtLogin"].Value = dbtLogin;
+                Dts.TaskResult = (int)DTSExecResult.Success;
+            }
+            catch (Exception ex)
+            {
+                Dts.Events.FireError(0, "Read dbt Login", ex.Message, "", 0);
+                Dts.TaskResult = (int)DTSExecResult.Failure;
+            }
+        }
+    }
+}]]></ProjectItem>
+          <ProjectItem
+            Name="Project"
+            Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="3.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:Language>msBuild</msb:Language>
+    <msb:CodeName>ST_d0440de3c7d94807aba34c395369c5d7</msb:CodeName>
+    <msb:DisplayName>ST_d0440de3c7d94807aba34c395369c5d7</msb:DisplayName>
+    <msb:ProjectId>{102B3098-5D67-4E04-888D-DBAE4393217A}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="ST_d0440de3c7d94807aba34c395369c5d7.csproj" />
+    <msb:File Include="ScriptMain.cs" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\AssemblyInfo.cs"
+            Encoding="UTF8"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("ST_d0440de3c7d94807aba34c395369c5d7")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("ST_d0440de3c7d94807aba34c395369c5d7")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.*")]]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Settings.settings"
+            Encoding="UTF8"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Resources.Designer.cs"
+            Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_d0440de3c7d94807aba34c395369c5d7.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_d0440de3c7d94807aba34c395369c5d7.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_d0440de3c7d94807aba34c395369c5d7.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace ST_d0440de3c7d94807aba34c395369c5d7.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ST_d0440de3c7d94807aba34c395369c5d7.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}]]></ProjectItem>
+          <BinaryItem
+            Name="ST_d0440de3c7d94807aba34c395369c5d7.dll">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDAKleFGsAAAAAAAAAAOAAIiALATAAABIAAAAIAAAAAAAApjEA
+AAAgAAAAQAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACAAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAAFQxAABPAAAAAEAAAHgEAAAAAAAAAAAAAAAAAAAA
+AAAAAGAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAArBEAAAAgAAAAEgAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAAHgEAAAAQAAAAAYAAAAUAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAGAAAAACAAAAGgAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAACI
+MQAAAAAAAEgAAAACAAUA2CEAAMQOAAABAAAAAAAAAJwwAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAABswBgD4AAAAAQAAEQIoEAAACm8RAAAKcgEAAHBvEgAACm8T
+AAAKdBwAAAElKBQAAAosC3IrAABwcxUAAAp6FAooFgAACm8XAAAKCys0B28YAAAKDAhydwAAcBpv
+GQAACiwfBiwLcpUAAHBzFQAACnoIcncAAHAoGgAACm8bAAAKCgdvHAAACi3E3goHLAYHbx0AAArc
+BigUAAAKLAty/QAAcHMVAAAKegIoEAAACm8RAAAKclkBAHBvEgAACgZvHgAACgIoEAAAChZvHwAA
+Ct4yDQIoEAAACm8gAAAKFnJ3AQBwCW8hAAAKcpUBAHAWbyIAAAomAigQAAAKF28fAAAK3gAqARwA
+AAIAPwBAfwAKAAAAAAAAAADFxQAyEAAAAR4CKCMAAAoqHgIoJAAACiqufgEAAAQtHnKXAQBw0AMA
+AAIoJQAACm8mAAAKcycAAAqAAQAABH4BAAAEKhp+AgAABCoeAoACAAAEKhp+AwAABCoeAigoAAAK
+Ki5zCAAABoADAAAEKgAAQlNKQgEAAQAAAAAADAAAAHY0LjAuMzAzMTkAAAAABQBsAAAAEAQAACN+
+AAB8BAAAdAYAACNTdHJpbmdzAAAAAPAKAAAMAgAAI1VTAPwMAAAQAAAAI0dVSUQAAAAMDQAAuAEA
+ACNCbG9iAAAAAAAAAAIAAAFXFaIJCQEAAAD6ATMAFgAAAQAAACYAAAAEAAAAAwAAAAkAAAABAAAA
+KAAAABAAAAABAAAAAgAAAAMAAAAEAAAAAgAAAAEAAAAEAAAAAQAAAAAABgQBAAAAAAAGAI4CNAUG
+AB0DNAUGANoBIQUPAKgFAAAGAAcCfwQGAHECfwQGAFICfwQGAAQDfwQGAK4CfwQGAMcCfwQGAB4C
+fwQGADkCVQMKAOICtQMKAFEBtQMGAA8AfAAGAKEENwQGAL0BIQUGAC0GNwQGAMwEVAUGALwEagQO
+AI0B8AMOAO4B8AMOAG0BVQQGAKIBNAUKAN4DtQMSAOoFBAESAMYABAEGAG8DNwQGAJEENwQGAP8A
+SgAGAAEAfAAGAKsENwQGAPoEBwYGAM8ANwQKANwEtQMGACQBNwQGANsANwQGAGgGfwQAAAAAQQAA
+AAAAAQABAAEAEABKBB0AOQABAAEAAAAQAFsFtwVJAAEAAwAAARAA/gW3BV0AAwAHABEAPgS5ABEA
+QQG9ABEAqgDBAFAgAAAAAIYAUAQGAAEAcCEAAAAAhhgUBQYAAQB4IQAAAACDGBQFBgABAIAhAAAA
+AJMIyATFAAEArCEAAAAAkwgpAcoAAQCzIQAAAACTCDUBzwABALshAAAAAJYINAbVAAIAwiEAAAAA
+hhgUBQYAAgDKIQAAAACRGBoF2gACAAAAAQBPAwkAFAUBABEAFAUGABkAFAUKACkAFAUQADEAFAUQ
+ADkAFAUQAEEAFAUQAEkAFAUQAFEAFAUQAFkAFAUQAGEAFAUQAGkAFAUGAIkAFAUGALEAFAUVAMEA
+FAUGAHEAGgYnAMkA5gUsANEALgQxANkAOwM3AOEAlwA7AOkAFAUQAPEA9AVAAAwABgVPABQATwZe
+AOEAiwNjAOEAgANrAOEAdgNvAAkBWwZ0ABEBhQEGANkARQN4AMkAQAYBAMkAIgZ9AIEAugCDABkB
+8ASHAHEAFAUGAJEAFAUGACEB7QCQACEBZAaZAJkAFAWfALkAFAUGACkAcwAVAS4ACwDtAC4AEwD2
+AC4AGwAVAS4AIwAeAS4AKwBHAS4AMwBHAS4AOwBHAS4AQwAeAS4ASwBNAS4AUwBHAS4AWwBkAUMA
+YwCyAUkAcwAVAWEAewCyAWMAawCyARsAAwABAAQAAwAAAMwE3gAAAEkB4wAAADgG6AACAAQAAwAC
+AAUABQABAAYABQACAAcABwBJAFgABIAAAAEAAABrJlyMAAAAAAAAHQAAAAQAAAAAAAAAAAAAAKcA
+cwAAAAAAEQAAAAAAAAAAAAAAsACWAwAAAAAEAAAAAAAAAAAAAACnADcEAAAAABEAAAAAAAAAAAAA
+ALAAVAAAAAAAAAAAAAEAAABlBQAAAAAASUVudW1lcmFibGVgMQBJRW51bWVyYXRvcmAxAFNUX2Qw
+NDQwZGUzYzdkOTQ4MDdhYmEzNGMzOTUzNjljNWQ3ADxNb2R1bGU+AFN5c3RlbS5JTwBNaWNyb3Nv
+ZnQuU3FsU2VydmVyLk1hbmFnZWREVFMAbXNjb3JsaWIAU3lzdGVtLkNvbGxlY3Rpb25zLkdlbmVy
+aWMASXNOdWxsT3JXaGl0ZVNwYWNlAGRlZmF1bHRJbnN0YW5jZQBnZXRfTWVzc2FnZQBWYXJpYWJs
+ZQBJRGlzcG9zYWJsZQBSdW50aW1lVHlwZUhhbmRsZQBHZXRUeXBlRnJvbUhhbmRsZQBGaWxlAE1p
+Y3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlJ1bnRpbWUAVHlwZQBnZXRfQ3VsdHVyZQBzZXRfQ3VsdHVy
+ZQByZXNvdXJjZUN1bHR1cmUAVlNUQVJUU2NyaXB0T2JqZWN0TW9kZWxCYXNlAEFwcGxpY2F0aW9u
+U2V0dGluZ3NCYXNlAERpc3Bvc2UARWRpdG9yQnJvd3NhYmxlU3RhdGUAQ29tcGlsZXJHZW5lcmF0
+ZWRBdHRyaWJ1dGUARGVidWdnZXJOb25Vc2VyQ29kZUF0dHJpYnV0ZQBEZWJ1Z2dhYmxlQXR0cmli
+dXRlAEVkaXRvckJyb3dzYWJsZUF0dHJpYnV0ZQBBc3NlbWJseVRpdGxlQXR0cmlidXRlAEFzc2Vt
+Ymx5VHJhZGVtYXJrQXR0cmlidXRlAFRhcmdldEZyYW1ld29ya0F0dHJpYnV0ZQBBc3NlbWJseUNv
+bmZpZ3VyYXRpb25BdHRyaWJ1dGUAQXNzZW1ibHlEZXNjcmlwdGlvbkF0dHJpYnV0ZQBDb21waWxh
+dGlvblJlbGF4YXRpb25zQXR0cmlidXRlAEFzc2VtYmx5UHJvZHVjdEF0dHJpYnV0ZQBBc3NlbWJs
+eUNvcHlyaWdodEF0dHJpYnV0ZQBTU0lTU2NyaXB0VGFza0VudHJ5UG9pbnRBdHRyaWJ1dGUAQXNz
+ZW1ibHlDb21wYW55QXR0cmlidXRlAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAGdldF9W
+YWx1ZQBzZXRfVmFsdWUAdmFsdWUAU3lzdGVtLlJ1bnRpbWUuVmVyc2lvbmluZwBTdHJpbmcAU3Vi
+c3RyaW5nAGdldF9MZW5ndGgAU3RhcnRzV2l0aABNaWNyb3NvZnQuU3FsU2VydmVyLlNjcmlwdFRh
+c2sATWljcm9zb2Z0LlNxbFNlcnZlci5EdHMuVGFza3MuU2NyaXB0VGFzawBTY3JpcHRPYmplY3RN
+b2RlbABTeXN0ZW0uQ29tcG9uZW50TW9kZWwAU1RfZDA0NDBkZTNjN2Q5NDgwN2FiYTM0YzM5NTM2
+OWM1ZDcuZGxsAGdldF9JdGVtAFN5c3RlbQByZXNvdXJjZU1hbgBTY3JpcHRNYWluAFN5c3RlbS5D
+b25maWd1cmF0aW9uAFN5c3RlbS5HbG9iYWxpemF0aW9uAFN5c3RlbS5SZWZsZWN0aW9uAEludmFs
+aWRPcGVyYXRpb25FeGNlcHRpb24AU3RyaW5nQ29tcGFyaXNvbgBDdWx0dXJlSW5mbwBnZXRfUmVz
+b3VyY2VNYW5hZ2VyAEV2ZW50c09iamVjdFdyYXBwZXIARmlyZUVycm9yAElFbnVtZXJhdG9yAEdl
+dEVudW1lcmF0b3IALmN0b3IALmNjdG9yAFN5c3RlbS5EaWFnbm9zdGljcwBTeXN0ZW0uUnVudGlt
+ZS5Db21waWxlclNlcnZpY2VzAFN5c3RlbS5SZXNvdXJjZXMAU1RfZDA0NDBkZTNjN2Q5NDgwN2Fi
+YTM0YzM5NTM2OWM1ZDcuUHJvcGVydGllcy5SZXNvdXJjZXMucmVzb3VyY2VzAERlYnVnZ2luZ01v
+ZGVzAFNUX2QwNDQwZGUzYzdkOTQ4MDdhYmEzNGMzOTUzNjljNWQ3LlByb3BlcnRpZXMAZ2V0X1Zh
+cmlhYmxlcwBSZWFkTGluZXMAU2V0dGluZ3MAU3lzdGVtLkNvbGxlY3Rpb25zAGdldF9EdHMAZ2V0
+X0V2ZW50cwBPYmplY3QAZ2V0X0RlZmF1bHQAc2V0X1Rhc2tSZXN1bHQAZ2V0X0N1cnJlbnQATW92
+ZU5leHQAZ2V0X0Fzc2VtYmx5AAAAAAApJABQAGEAYwBrAGEAZwBlADoAOgBEAGIAdABFAG4AdgBG
+AGkAbABlAABLUwBlAHQAIAB0AGgAZQAgAEQAYgB0AEUAbgB2AEYAaQBsAGUAIABwAGEAYwBrAGEA
+ZwBlACAAcABhAHIAYQBtAGUAdABlAHIALgAAHUwATwBBAE4AXwBEAEIAVABfAFUAUwBFAFIAPQAA
+Z0wATwBBAE4AXwBEAEIAVABfAFUAUwBFAFIAIABpAHMAIABkAGUAZgBpAG4AZQBkACAAbQBvAHIA
+ZQAgAHQAaABhAG4AIABvAG4AYwBlACAAaQBuACAAZABiAHQALgBlAG4AdgAuAABbTABPAEEATgBf
+AEQAQgBUAF8AVQBTAEUAUgAgAGkAcwAgAG0AaQBzAHMAaQBuAGcAIABvAHIAIABlAG0AcAB0AHkA
+IABpAG4AIABkAGIAdAAuAGUAbgB2AC4AAB1VAHMAZQByADoAOgBEAGIAdABMAG8AZwBpAG4AAB1S
+AGUAYQBkACAAZABiAHQAIABMAG8AZwBpAG4AAAEAcVMAVABfAGQAMAA0ADQAMABkAGUAMwBjADcA
+ZAA5ADQAOAAwADcAYQBiAGEAMwA0AGMAMwA5ADUAMwA2ADkAYwA1AGQANwAuAFAAcgBvAHAAZQBy
+AHQAaQBlAHMALgBSAGUAcwBvAHUAcgBjAGUAcwAAAAAAj/QrvtR1nEC9XIJThmwMygAEIAEBCAMg
+AAEFIAEBEREEIAEBDgUgAQERVQsHBA4VEj0BDg4SQQQgABJlBCAAEmkFIAESbRwDIAAcBAABAg4I
+AAEVEn0BDg4FFRJ9AQ4IIAAVEj0BEwAFFRI9AQ4EIAATAAcgAgIOEYCBAyAACAQgAQ4IAyAAAgQg
+AQEcBSAAEoCNAyAADgggBQIIDg4OCAgAARKAkRGAlQUgABKAmQcgAgEOEoCZCLd6XFYZNOCJCImE
+Xc2AgMyRAwYSTQMGElEDBhIQBAAAEk0EAAASUQUAAQESUQQAABIQAwAAAQQIABJNBAgAElEECAAS
+EAgBAAgAAAAAAB4BAAEAVAIWV3JhcE5vbkV4Y2VwdGlvblRocm93cwEIAQACAAAAAAAoAQAjU1Rf
+ZDA0NDBkZTNjN2Q5NDgwN2FiYTM0YzM5NTM2OWM1ZDcAAAUBAAAAABYBABFDb3B5cmlnaHQgQCAg
+MjAyNgAATQEAHC5ORVRGcmFtZXdvcmssVmVyc2lvbj12NC43LjIBAFQOFEZyYW1ld29ya0Rpc3Bs
+YXlOYW1lFC5ORVQgRnJhbWV3b3JrIDQuNy4yBAEAAAAAtAAAAM7K774BAAAAkQAAAGxTeXN0ZW0u
+UmVzb3VyY2VzLlJlc291cmNlUmVhZGVyLCBtc2NvcmxpYiwgVmVyc2lvbj00LjAuMC4wLCBDdWx0
+dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkjU3lzdGVtLlJlc291
+cmNlcy5SdW50aW1lUmVzb3VyY2VTZXQCAAAAAAAAAAAAAABQQURQQURQtAAAAHwxAAAAAAAAAAAA
+AJYxAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIMQAAAAAAAAAAAAAAAF9Db3JEbGxNYWluAG1z
+Y29yZWUuZGxsAAAAAAD/JQAgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAEAEAAAABgAAIAAAAAAAAAAAAAAAAAAAAEAAQAAADAAAIAAAAAAAAAAAAAAAAAAAAEAAAAA
+AEgAAABYQAAAGgQAAAAAAAAAAAAAGgQ0AAAAVgBTAF8AVgBFAFIAUwBJAE8ATgBfAEkATgBGAE8A
+AAAAAL0E7/4AAAEAAAABAFyMayYAAAEAXIxrJj8AAAAAAAAABAAAAAIAAAAAAAAAAAAAAAAAAABE
+AAAAAQBWAGEAcgBGAGkAbABlAEkAbgBmAG8AAAAAACQABAAAAFQAcgBhAG4AcwBsAGEAdABpAG8A
+bgAAAAAAAACwBHoDAAABAFMAdAByAGkAbgBnAEYAaQBsAGUASQBuAGYAbwAAAFYDAAABADAAMAAw
+ADAAMAA0AGIAMAAAABoAAQABAEMAbwBtAG0AZQBuAHQAcwAAAAAAAAAiAAEAAQBDAG8AbQBwAGEA
+bgB5AE4AYQBtAGUAAAAAAAAAAABwACQAAQBGAGkAbABlAEQAZQBzAGMAcgBpAHAAdABpAG8AbgAA
+AAAAUwBUAF8AZAAwADQANAAwAGQAZQAzAGMANwBkADkANAA4ADAANwBhAGIAYQAzADQAYwAzADkA
+NQAzADYAOQBjADUAZAA3AAAAPgAPAAEARgBpAGwAZQBWAGUAcgBzAGkAbwBuAAAAAAAxAC4AMAAu
+ADkAOAAzADUALgAzADUAOQAzADIAAAAAAHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAA
+UwBUAF8AZAAwADQANAAwAGQAZQAzAGMANwBkADkANAA4ADAANwBhAGIAYQAzADQAYwAzADkANQAz
+ADYAOQBjADUAZAA3AC4AZABsAGwAAABIABIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQA
+AABDAG8AcAB5AHIAaQBnAGgAdAAgAEAAIAAgADIAMAAyADYAAAAqAAEAAQBMAGUAZwBhAGwAVABy
+AGEAZABlAG0AYQByAGsAcwAAAAAAAAAAAHgAKAABAE8AcgBpAGcAaQBuAGEAbABGAGkAbABlAG4A
+YQBtAGUAAABTAFQAXwBkADAANAA0ADAAZABlADMAYwA3AGQAOQA0ADgAMAA3AGEAYgBhADMANABj
+ADMAOQA1ADMANgA5AGMANQBkADcALgBkAGwAbAAAAGgAJAABAFAAcgBvAGQAdQBjAHQATgBhAG0A
+ZQAAAAAAUwBUAF8AZAAwADQANAAwAGQAZQAzAGMANwBkADkANAA4ADAANwBhAGIAYQAzADQAYwAz
+ADkANQAzADYAOQBjADUAZAA3AAAAQgAPAAEAUAByAG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAA
+MQAuADAALgA5ADgAMwA1AC4AMwA1ADkAMwAyAAAAAABGAA8AAQBBAHMAcwBlAG0AYgBsAHkAIABW
+AGUAcgBzAGkAbwBuAAAAMQAuADAALgA5ADgAMwA1AC4AMwA1ADkAMwAyAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAADAAAAKgxAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==</BinaryItem>
+        </ScriptProject>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -1157,6 +1751,14 @@
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\Start Load Log" />
     <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{98742936-6856-4CF8-840D-934C6FABFC24}"
+      DTS:From="Package\Grant dbt Access"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\Build dbt Models" />
+    <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
       DTS:DTSID="{989E6E0C-C1A8-4A9F-84A9-EA9F350F1ACF}"
@@ -1184,11 +1786,11 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
       DTS:CreationName=""
-      DTS:DTSID="{9A05F404-FCFE-4A53-BCCF-E9C5F467C26D}"
+      DTS:DTSID="{D54B8DFC-C941-46A0-A5B3-1F3F29A4F1E3}"
       DTS:From="Package\Mark Load Succeeded"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
-      DTS:To="Package\Build dbt Models" />
+      DTS:To="Package\Read dbt Login" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
       DTS:CreationName=""
@@ -1213,6 +1815,14 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 8"
       DTS:To="Package\Grant SSAS Read Access" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{6CB3381C-F1A8-457E-9D8B-D27193FB9140}"
+      DTS:From="Package\Read dbt Login"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\Grant dbt Access" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -1225,11 +1835,11 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="156,41.6"
           Id="Package\Build dbt Models"
-          TopLeft="188.114286109623,561.976470306711" />
+          TopLeft="267.400000564116,617.035293787862" />
         <NodeLayout
           Size="191.2,41.6"
           Id="Package\Create LoanPortfolio DB"
@@ -1239,13 +1849,25 @@
           Id="Package\Create Raw tables"
           TopLeft="402.85714371472,31.3529411489885" />
         <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Deploy SSAS Model"
+          TopLeft="473.828572432118,686.294117325988" />
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Grant SSAS Read Access"
+          TopLeft="466.428572421475,618.011764516189" />
+        <NodeLayout
           Size="158.4,41.6"
           Id="Package\Mark Load Failed"
-          TopLeft="416.171429419883,489.235293730887" />
+          TopLeft="554.028572570487,480.058823150695" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Mark Load Succeeded"
-          TopLeft="190.514286109623,487.882352513529" />
+          TopLeft="54.085714390631,476.411764288289" />
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\Process SSAS Model"
+          TopLeft="185.971428962204,685.035293879022" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Sequence Container - Load Raw Batch\Clear Landing Tables"
@@ -1449,10 +2071,10 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="685.6,233.6"
-          Size="685.6,276.8"
+          PanelSize="684,221.6"
+          Size="684,264.8"
           Id="Package\Sequence Container - Load Raw Batch"
-          TopLeft="46.4285715274054,177.411764550374" />
+          TopLeft="47.1428572432116,177.411764550374" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Start Load Log"
@@ -1515,18 +2137,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="388.071428946238,147.129411672205">
+          TopLeft="388.028571804141,147.129411672205">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.2823528781687"
+              EndConnector="0,30.282352878169"
               Start="0,0"
-              End="0,22.7823528781687">
+              End="0,22.782352878169">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.7823528781687" />
+                    End="0,22.782352878169" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1537,18 +2159,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="274.004762151847,454.211764550374">
+          TopLeft="276.476190576545,442.211764550374">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,33.6705879631548"
+              EndConnector="-141.190476185914,34.1999997379152"
               Start="0,0"
-              End="0,26.1705879631548">
+              End="-141.190476185914,26.6999997379152">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.1705879631548" />
+                    End="0,9.72788787612933" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.72788787612933"
+                    Point2="0,13.7278878761293"
+                    Point3="-4,13.7278878761293" />
+                  <mssgle:LineSegment
+                    End="-137.190476185914,13.7278878761293" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-137.190476185914,13.7278878761293"
+                    Point2="-141.190476185914,13.7278878761293"
+                    Point3="-141.190476185914,17.7278878761293" />
+                  <mssgle:LineSegment
+                    End="-141.190476185914,26.6999997379152" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1559,42 +2193,54 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="498.766667140311,454.211764550374">
+          TopLeft="501.809523909878,442.211764550374">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,35.0235291805128"
+              EndConnector="131.419048660609,37.8470586003213"
               Start="0,0"
-              End="0,27.5235291805128">
+              End="131.419048660609,30.3470586003213">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.5235291805128" />
+                    End="0,11.1918181546214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1918181546214"
+                    Point2="0,15.1918181546214"
+                    Point3="4,15.1918181546214" />
+                  <mssgle:LineSegment
+                    End="127.419048660609,15.1918181546214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="127.419048660609,15.1918181546214"
+                    Point2="131.419048660609,15.1918181546214"
+                    Point3="131.419048660609,19.1918181546214" />
+                  <mssgle:LineSegment
+                    End="131.419048660609,30.3470586003213" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-15.24134765625,8.88725287150638,30.4826953125,9.7490234375"
+              BoundingBox="50.4681766740546,20.1918181546214,30.4826953125,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="268.914286109623,529.482352513529">
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="560.928572426797,659.611764516189">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.4941177931825"
+              EndConnector="0,26.6823528097993"
               Start="0,0"
-              End="0,24.9941177931825">
+              End="0,19.1823528097993">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.9941177931825" />
+                    End="0,19.1823528097993" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1603,28 +2249,42 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="169.6,41.6"
-          Id="Package\Deploy SSAS Model"
-          TopLeft="428.114286620519,637.352940898299" />
-        <NodeLayout
-          Size="172.8,41.6"
-          Id="Package\Process SSAS Model"
-          TopLeft="185.971428962204,637.623529214698" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
-          TopLeft="428.114286620519,658.288235056498">
+          TopLeft="473.828572432118,706.464705602505">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-69.3428576583155,0"
+              EndConnector="-115.057143469914,0"
               Start="0,0"
-              End="-61.8428576583155,0">
+              End="-107.557143469914,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-61.8428576583155,0" />
+                    End="-107.557143469914,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="423.400000564116,638.323529152025">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.0285718573594,0"
+              Start="0,0"
+              End="35.5285718573594,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="35.5285718573594,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1634,23 +2294,49 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="193.6,41.6"
-          Id="Package\Grant SSAS Read Access"
-          TopLeft="418.571429462457,561.423529271673" />
+          Size="149.6,41.6"
+          Id="Package\Read dbt Login"
+          TopLeft="60.2571429803055,549.682352684454" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="344.114286109623,582.499999789192">
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="135.171428685468,518.011764288289">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="74.457143352834,0"
+              EndConnector="0,31.6705883961647"
               Start="0,0"
-              End="66.957143352834,0">
+              End="0,24.1705883961647">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="66.957143352834,0" />
+                    End="0,24.1705883961647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Grant dbt Access"
+          TopLeft="260.000000553472,552.035293890417" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 9]"
+          TopLeft="209.857142980305,571.658823287436">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50.1428575731662,0"
+              Start="0,0"
+              End="42.6428575731662,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="42.6428575731662,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1660,19 +2346,19 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="514.142858041488,603.023529271673">
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="343.300000558794,593.635293890417">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.3294116266252"
+              EndConnector="0,23.3999998974444"
               Start="0,0"
-              End="0,26.8294116266252">
+              End="0,15.8999998974444">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.8294116266252" />
+                    End="0,15.8999998974444" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
